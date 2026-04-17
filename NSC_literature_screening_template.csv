@@ -1,0 +1,6 @@
+status,priority_bucket,relevance_to_timestamp_model,citation_short,year,system_type,growth_form,species_count,focal_species_or_taxa,tissue_types,temporal_resolution,exact_clock_time_recorded,sampling_window_reported,time_of_day_handling,day_of_year_handling,environmental_gradient,salinity_included,water_status_included,gas_exchange_included,other_covariates,modeling_or_stats,data_access_notes,key_takeaway_for_my_project,include_in_review,notes,doi_or_url
+to_screen,high,direct,,,,,,,,,,,,,,,,,,,,,,,,,
+to_screen,high,direct,,,,,,,,,,,,,,,,,,,,,,,,,
+to_screen,high,indirect-but-useful,,,,,,,,,,,,,,,,,,,,,,,,,
+to_screen,medium,indirect-but-useful,,,,,,,,,,,,,,,,,,,,,,,,,
+to_screen,medium,context-only,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,361 @@
+Family	Genus	Speciesname	Climate	Treenumber	DBH	Latitude	Longitude	Altitude
+"Sapindaceae"	"Acer"	"Acer_campestre"	"Mediterranean"	1.0	18.46197339865986	43.649345	3.865966	93.28
+"Sapindaceae"	"Acer"	"Acer_campestre"	"Mediterranean"	2.0	16.870423967740905	43.649372	3.865989	94.78
+"Sapindaceae"	"Acer"	"Acer_campestre"	"Mediterranean"	3.0	13.687325105903	43.649363	3.865967	95.0
+"Sapindaceae"	"Acer"	"Acer_monspessulanum"	"Mediterranean"	1.0	13.209860276627314	43.71334	4.012981	104.18
+"Sapindaceae"	"Acer"	"Acer_monspessulanum"	"Mediterranean"	2.0	17.443381762871727	43.671785	3.760339	175.25
+"Sapindaceae"	"Acer"	"Acer_monspessulanum"	"Mediterranean"	3.0	12.382254572549456	43.671912	3.760529	159.4
+"Ericaceae"	"Arbutus"	"Arbutus_unedo"	"Mediterranean"	1.0	11.90478974327377	43.671799	3.760392	168.97
+"Ericaceae"	"Arbutus"	"Arbutus_unedo"	"Mediterranean"	2.0	10.408733278209956	43.671802	3.760388	170.2
+"Ericaceae"	"Arbutus"	"Arbutus_unedo"	"Mediterranean"	3.0	9.931268448934269	43.671812	3.76039	170.19
+"Buxaceae"	"Buxus"	"Buxus_sempervirens"	"Mediterranean"	1.0	5.1247891675590305	43.680377	3.756294	343.44
+"Buxaceae"	"Buxus"	"Buxus_sempervirens"	"Mediterranean"	2.0	5.092958178940651	43.680377	3.756294	343.44
+"Buxaceae"	"Buxus"	"Buxus_sempervirens"	"Mediterranean"	3.0	5.411268065124442	43.680039	3.756187	321.7
+"Cannabaceae"	"Celtis"	"Celtis_australis"	"Mediterranean"	1.0	19.639719977539887	43.713508	4.012738	108.64
+"Cannabaceae"	"Celtis"	"Celtis_australis"	"Mediterranean"	2.0	10.408733278209956	43.713957	4.012808	91.63
+"Cannabaceae"	"Celtis"	"Celtis_australis"	"Mediterranean"	3.0	8.244226052160178	43.714675	4.011177	104.49
+"Cornaceae"	"Cornus"	"Cornus_mas"	"Mediterranean"	1.0	11.522817879853223	43.713074	4.013302	83.35
+"Cornaceae"	"Cornus"	"Cornus_mas"	"Mediterranean"	2.0	8.91267681314614	43.713579	4.013227	96.34
+"Cornaceae"	"Cornus"	"Cornus_mas"	"Mediterranean"	3.0	8.498873961107211	43.713579	4.013227	96.34
+"Rosaceae"	"Crataegus"	"Crataegus_monogyna"	"Mediterranean"	1.0	9.549296585513721	43.711466	4.012553	99.16
+"Rosaceae"	"Crataegus"	"Crataegus_monogyna"	"Mediterranean"	2.0	7.543944302555839	43.711501	4.012621	104.94
+"Rosaceae"	"Crataegus"	"Crataegus_monogyna"	"Mediterranean"	3.0	7.321127382227186	43.71136	4.012693	96.01
+"Fagaceae"	"Cercis"	"Cercis_siliquastrum"	"Mediterranean"	1.0	13.400846208337589	43.671991	3.761148	167.39
+"Fagaceae"	"Cercis"	"Cercis_siliquastrum"	"Mediterranean"	2.0	12.891550390443523	43.672005	3.76087	167.16
+"Fagaceae"	"Cercis"	"Cercis_siliquastrum"	"Mediterranean"	3.0	23.395776634508614	43.671953	3.760597	166.77
+"Oleaceae"	"Fraxinus"	"Fraxinus_angustifolia"	"Mediterranean"	1.0	14.546761798599235	43.711571	4.012534	96.17
+"Oleaceae"	"Fraxinus"	"Fraxinus_angustifolia"	"Mediterranean"	2.0	13.65549411728462	43.711566	4.01254	95.06
+"Oleaceae"	"Fraxinus"	"Fraxinus_angustifolia"	"Mediterranean"	3.0	8.721690881435864	43.711544	4.012561	106.63
+"Oleaceae"	"Fraxinus"	"Fraxinus_ornus"	"Mediterranean"	1.0	12.732395447351628	43.649151	3.866691	86.07
+"Oleaceae"	"Fraxinus"	"Fraxinus_ornus"	"Mediterranean"	2.0	14.32394487827058	43.64922	3.866511	96.13
+"Oleaceae"	"Fraxinus"	"Fraxinus_ornus"	"Mediterranean"	3.0	10.185916357881302	43.649246	3.866357	97.59
+"Lauraceae"	"Laurus"	"Laurus_nobilis"	"Mediterranean"	1.0	17.188733853924695	43.648167	3.873874	90.46
+"Lauraceae"	"Laurus"	"Laurus_nobilis"	"Mediterranean"	2.0	19.098593171027442	43.648221	3.874031	90.88
+"Lauraceae"	"Laurus"	"Laurus_nobilis"	"Mediterranean"	3.0	8.594366926962348	43.648194	3.874235	90.31
+"Salicaceae"	"Populus"	"Populus_alba"	"Mediterranean"	1.0	10.185916357881302	43.64889	3.867259	126.77
+"Salicaceae"	"Populus"	"Populus_alba"	"Mediterranean"	2.0	12.414085561167836	43.64893	3.867216	103.46
+"Salicaceae"	"Populus"	"Populus_alba"	"Mediterranean"	3.0	20.053522829578814	43.648373	3.874336	91.38
+"Oleaceae"	"Phillyrea"	"Phillyrea_latifolia"	"Mediterranean"	1.0	9.23098669932993	43.671757	3.760372	116.22
+"Oleaceae"	"Phillyrea"	"Phillyrea_latifolia"	"Mediterranean"	2.0	7.89408517735801	43.671731	3.760321	159.82
+"Oleaceae"	"Phillyrea"	"Phillyrea_latifolia"	"Mediterranean"	3.0	7.16197243913529	43.67172	3.760352	159.14
+"Rosaceae"	"Prunus"	"Prunus_mahaleb"	"Mediterranean"	1.0	7.480282325319081	43.672003	3.760362	128.43
+"Rosaceae"	"Prunus"	"Prunus_mahaleb"	"Mediterranean"	2.0	11.777465788800255	43.671977	3.760654	145.15
+"Rosaceae"	"Prunus"	"Prunus_mahaleb"	"Mediterranean"	3.0	9.26281768794831	43.680408	3.755978	318.16
+"Anacardiaceae"	"Pistacia"	"Pistacia_terebinthus"	"Mediterranean"	1.0	7.639437268410976	43.713887	4.013183	97.76
+"Anacardiaceae"	"Pistacia"	"Pistacia_terebinthus"	"Mediterranean"	2.0	8.91267681314614	43.713897	4.013211	96.79
+"Anacardiaceae"	"Pistacia"	"Pistacia_terebinthus"	"Mediterranean"	3.0	8.276057040778557	43.714022	4.012799	105.98
+"Fagaceae"	"Quercus"	"Quercus_ilex"	"Mediterranean"	1.0	21.708734237734525	43.710959	4.013465	103.1
+"Fagaceae"	"Quercus"	"Quercus_ilex"	"Mediterranean"	2.0	8.371550006633695	43.71475	4.012165	106.07
+"Fagaceae"	"Quercus"	"Quercus_ilex"	"Mediterranean"	3.0	16.552114081557114	43.714886	4.012241	112.95
+"Fagaceae"	"Quercus"	"Quercus_pubescens"	"Mediterranean"	1.0	18.398311421423102	43.71125	4.013011	100.89
+"Fagaceae"	"Quercus"	"Quercus_pubescens"	"Mediterranean"	2.0	21.263100397077217	43.710879	4.013541	101.1
+"Fagaceae"	"Quercus"	"Quercus_pubescens"	"Mediterranean"	3.0	13.33718423110083	43.71448	4.01215	110.9
+"Malvaceae"	"Tilia"	"Tilia_cordata"	"Mediterranean"	1.0	14.00563499208679	43.648239	3.87541	89.78
+"Malvaceae"	"Tilia"	"Tilia_cordata"	"Mediterranean"	2.0	21.645072260497766	43.648499	3.875245	88.79
+"Malvaceae"	"Tilia"	"Tilia_cordata"	"Mediterranean"	3.0	13.687325105903	43.649007	3.876226	83.61
+"Adoxaceae"	"Viburnum"	"Viburnum_tinus"	"Mediterranean"	1.0	25.146481008519466	43.648114	3.872624	88.57
+"Adoxaceae"	"Viburnum"	"Viburnum_tinus"	"Mediterranean"	2.0	8.594366926962348	43.648114	3.872627	88.57
+"Adoxaceae"	"Viburnum"	"Viburnum_tinus"	"Mediterranean"	3.0	24.19155134996809	43.648144	3.872649	91.58
+"Ulmaceae"	"Ulmus"	"Ulmus_minor"	"Mediterranean"	1.0	17.984508569384175	43.711364	4.012637	103.03
+"Ulmaceae"	"Ulmus"	"Ulmus_minor"	"Mediterranean"	2.0	22.91831180523293	43.711361	4.012713	103.34
+"Ulmaceae"	"Ulmus"	"Ulmus_minor"	"Mediterranean"	3.0	8.91267681314614	43.70614	4.011456	0.0
+"Betulaceae"	"Alnus"	"Alnus_glutinosa"	"Temperate"	1.0	17.316057808398213	43.137772	0.059156	476.02
+"Betulaceae"	"Alnus"	"Alnus_glutinosa"	"Temperate"	2.0	15.78817035471602	43.13876	0.055575	471.71
+"Betulaceae"	"Alnus"	"Alnus_glutinosa"	"Temperate"	3.0	33.58169299238992	43.138408	0.055445	528.06
+"Betulaceae"	"Alnus"	"Alnus_incana"	"Temperate"	1.0	21.54957929464263	42.989646	-0.074204	472.98
+"Betulaceae"	"Alnus"	"Alnus_incana"	"Temperate"	2.0	27.501974166279517	42.98809	-0.073546	486.79
+"Betulaceae"	"Alnus"	"Alnus_incana"	"Temperate"	3.0	15.056057616493298	42.988117	-0.07358	487.29
+"Sapindaceae"	"Acer"	"Acer_pseudoplatanus"	"Temperate"	1.0	16.583945070175496	42.950756	-0.069893	618.92
+"Sapindaceae"	"Acer"	"Acer_pseudoplatanus"	"Temperate"	2.0	20.690142601946395	42.985798	-0.07236	488.86
+"Sapindaceae"	"Acer"	"Acer_pseudoplatanus"	"Temperate"	3.0	10.727043164393747	42.985118	-0.072354	481.49
+"Betulaceae"	"Betula"	"Betula_pendula"	"Temperate"	1.0	15.02422662787492	43.139231	0.05436	503.14
+"Betulaceae"	"Betula"	"Betula_pendula"	"Temperate"	2.0	36.191834059097005	43.139624	0.054023	485.27
+"Betulaceae"	"Betula"	"Betula_pendula"	"Temperate"	3.0	34.15465078752074	43.139772	0.05416	477.45
+"Fagaceae"	"Castanea"	"Castanea_sativa"	"Temperate"	1.0	38.801975125804084	43.138402	0.057024	508.53
+"Fagaceae"	"Castanea"	"Castanea_sativa"	"Temperate"	2.0	28.743382722396298	43.13855	0.057625	489.2
+"Fagaceae"	"Castanea"	"Castanea_sativa"	"Temperate"	3.0	31.67183367528717	43.138173	0.056577	475.05
+"Oleaceae"	"Fraxinus"	"Fraxinus_excelsior"	"Temperate"	1.0	18.302818455567966	43.137977	0.058961	481.57
+"Oleaceae"	"Fraxinus"	"Fraxinus_excelsior"	"Temperate"	2.0	33.90000287857371	43.138037	0.057528	483.24
+"Oleaceae"	"Fraxinus"	"Fraxinus_excelsior"	"Temperate"	3.0	28.07493196141034	43.139375	0.05277	468.73
+"Fagaceae"	"Fagus"	"Fagus_sylvatica"	"Temperate"	1.0	31.830988618379067	42.941825	-0.064483	871.25
+"Fagaceae"	"Fagus"	"Fagus_sylvatica"	"Temperate"	2.0	15.629015411624122	42.941972	-0.065555	886.18
+"Fagaceae"	"Fagus"	"Fagus_sylvatica"	"Temperate"	3.0	16.838592979122527	42.941931	-0.065393	883.15
+"Aquifoliaceae"	"Ilex"	"Ilex_aquifolium"	"Temperate"	1.0	9.963099437552648	43.13901	0.056173	527.94
+"Aquifoliaceae"	"Ilex"	"Ilex_aquifolium"	"Temperate"	2.0	11.395493925379705	43.138896	0.056177	498.33
+"Aquifoliaceae"	"Ilex"	"Ilex_aquifolium"	"Temperate"	3.0	8.849014835909381	43.138618	0.056116	479.11
+"Juglandaceae"	"Juglans"	"Juglans_nigra"	"Temperate"	1.0	21.83605819220804	42.986058	-0.0725	474.08
+"Juglandaceae"	"Juglans"	"Juglans_nigra"	"Temperate"	2.0	17.284226819779832	42.98601	-0.072486	476.31
+"Juglandaceae"	"Juglans"	"Juglans_nigra"	"Temperate"	3.0	20.180846784052328	42.985436	-0.072364	484.63
+"Rosaceae"	"Prunus"	"Prunus_avium"	"Temperate"	1.0	15.78817035471602	43.139704	0.054058	500.38
+"Rosaceae"	"Prunus"	"Prunus_avium"	"Temperate"	2.0	18.20732548971283	43.141008	0.053047	513.56
+"Rosaceae"	"Prunus"	"Prunus_avium"	"Temperate"	3.0	19.7670439320134	43.141023	0.053549	508.31
+"Rosaceae"	"Pyrus"	"Pyrus_communis"	"Temperate"	1.0	12.032113697747286	43.13678	0.06002	523.38
+"Rosaceae"	"Pyrus"	"Pyrus_communis"	"Temperate"	2.0	16.552114081557114	43.136988	0.059994	493.63
+"Rosaceae"	"Pyrus"	"Pyrus_communis"	"Temperate"	3.0	15.915494309189533	43.137772	0.058989	490.86
+"Salicaceae"	"Populus"	"Populus_nigra"	"Temperate"	1.0	39.05662303475112	42.98991	-0.074456	479.33
+"Salicaceae"	"Populus"	"Populus_nigra"	"Temperate"	2.0	28.934368654106574	42.987858	-0.073356	490.3
+"Salicaceae"	"Populus"	"Populus_nigra"	"Temperate"	3.0	41.443947181129545	42.98783	-0.073458	482.39
+"Rosaceae"	"Prunus"	"Prunus_spinosa"	"Temperate"	1.0	11.140846016432674	43.04336	0.047025	993.66
+"Rosaceae"	"Prunus"	"Prunus_spinosa"	"Temperate"	2.0	16.64760704741225	43.043381	0.046973	993.64
+"Rosaceae"	"Prunus"	"Prunus_spinosa"	"Temperate"	3.0	10.886198107485642	43.043343	0.047087	994.64
+"Salicaceae"	"Populus"	"Populus_tremula"	"Temperate"	1.0	23.841410475165922	43.139672	0.055921	513.28
+"Salicaceae"	"Populus"	"Populus_tremula"	"Temperate"	2.0	35.23690440054563	43.13985	0.053798	506.74
+"Salicaceae"	"Populus"	"Populus_tremula"	"Temperate"	3.0	19.38507206859285	43.139369	0.053776	577.38
+"Fagaceae"	"Quercus"	"Quercus_petraea"	"Temperate"	1.0	17.0295789108328	42.941976	-0.065558	886.18
+"Fagaceae"	"Quercus"	"Quercus_petraea"	"Temperate"	2.0	18.270987466949585	42.946428	-0.062935	709.98
+"Fagaceae"	"Quercus"	"Quercus_petraea"	"Temperate"	3.0	26.0059177012157	42.946469	-0.062863	675.57
+"Fagaceae"	"Quercus"	"Quercus_robur"	"Temperate"	1.0	34.40929869646777	43.138583	0.057363	512.49
+"Fagaceae"	"Quercus"	"Quercus_robur"	"Temperate"	2.0	50.006483119473515	43.138113	0.056606	463.57
+"Fagaceae"	"Quercus"	"Quercus_robur"	"Temperate"	3.0	34.85493253712508	43.138292	0.056641	479.27
+"Salicaceae"	"Salix"	"Salix_alba"	"Temperate"	1.0	34.47296067370453	43.138706	0.055015	456.81
+"Salicaceae"	"Salix"	"Salix_alba"	"Temperate"	2.0	36.25549603633376	43.138788	0.055137	456.19
+"Salicaceae"	"Salix"	"Salix_alba"	"Temperate"	3.0	39.725073795737075	43.138854	0.054324	453.57
+"Salicaceae"	"Salix"	"Salix_caprea"	"Temperate"	1.0	31.67183367528717	43.138926	0.053212	446.68
+"Salicaceae"	"Salix"	"Salix_caprea"	"Temperate"	2.0	17.952677580765794	43.139253	0.05407	495.57
+"Salicaceae"	"Salix"	"Salix_caprea"	"Temperate"	3.0	25.464790894703256	43.138996	0.054098	490.11
+"Adoxaceae"	"Sambucus"	"Sambucus_nigra"	"Temperate"	1.0	14.00563499208679	43.139307	0.05243	476.66
+"Adoxaceae"	"Sambucus"	"Sambucus_nigra"	"Temperate"	2.0	15.883663320571154	43.138717	0.054491	484.22
+"Adoxaceae"	"Sambucus"	"Sambucus_nigra"	"Temperate"	3.0	14.896902673401403	43.138577	0.055618	489.89
+"Ulmaceae"	"Ulmus"	"Ulmus_glabra"	"Temperate"	1.0	16.4247901270836	42.941862	-0.06499	876.09
+"Ulmaceae"	"Ulmus"	"Ulmus_glabra"	"Temperate"	2.0	14.132958946560306	42.942675	-0.065607	875.0
+"Ulmaceae"	"Ulmus"	"Ulmus_glabra"	"Temperate"	3.0	20.91295952227505	42.942701	-0.06555	858.4
+"Moraceae"	"Brosimum"	"Brosimum_rubescens"	"Tropical"	1.0	13.560001151429484	5.279758	-52.92421	13.59
+"Moraceae"	"Brosimum"	"Brosimum_rubescens"	"Tropical"	2.0	17.729860660437144	5.276072	-52.925316	1.87
+"Moraceae"	"Brosimum"	"Brosimum_rubescens"	"Tropical"	3.0	8.371550006633695	5.275993	-52.924875	7.58
+"Urticaceae"	"Cercropia"	"Cecropia_obtusa"	"Tropical"	1.0	11.23633898228781	5.279888	-52.91747	13.37
+"Urticaceae"	"Cercropia"	"Cecropia_obtusa"	"Tropical"	2.0	7.575775291174218	5.279911	-52.917426	6.68
+"Urticaceae"	"Cercropia"	"Cecropia_obtusa"	"Tropical"	3.0	9.485634608276962	5.279969	-52.917421	1.32
+"Meliaceae"	"Carapa"	"Carapa_surinamensis"	"Tropical"	1.0	10.345071300973197	5.275365	-52.924404	-0.41
+"Meliaceae"	"Carapa"	"Carapa_surinamensis"	"Tropical"	2.0	8.403380995252073	5.275445	-52.924593	-11.32
+"Meliaceae"	"Carapa"	"Carapa_surinamensis"	"Tropical"	3.0	11.300000959524569	5.275645	-52.924236	16.95
+"Lecythidaceae"	"Eschweilera"	"Eschweilera_coriacea"	"Tropical"	1.0	8.53070494972559	5.276482	-52.924104	23.19
+"Lecythidaceae"	"Eschweilera"	"Eschweilera_coriacea"	"Tropical"	2.0	11.363662936761328	5.275666	-52.922483	23.36
+"Lecythidaceae"	"Eschweilera"	"Eschweilera_coriacea"	"Tropical"	3.0	8.817183847291002	5.271137	-52.923762	3.09
+"Goupiaceae"	"Goupia"	"Goupia_glabra"	"Tropical"	1.0	17.411550774253353	5.275256	-52.924082	-8.58
+"Goupiaceae"	"Goupia"	"Goupia_glabra"	"Tropical"	2.0	11.363662936761328	5.274741	-52.924098	-7.64
+"Goupiaceae"	"Goupia"	"Goupia_glabra"	"Tropical"	3.0	21.390424351550735	5.274122	-52.924137	-9.32
+"Humiriaceae"	"Humiria"	"Humiria_balsamifera"	"Tropical"	1.0	10.281409323736439	5.248249	-52.907498	-4.25
+"Humiriaceae"	"Humiria"	"Humiria_balsamifera"	"Tropical"	2.0	11.61831084570836	5.248388	-52.90787	-17.51
+"Humiriaceae"	"Humiria"	"Humiria_balsamifera"	"Tropical"	3.0	13.496339174192725	5.248332	-52.907622	-11.15
+"Moraceae"	"Helicostylis"	"Helicostylis_pedunculata"	"Tropical"	1.0	18.14366351247607	5.275678	-52.922802	-12.59
+"Moraceae"	"Helicostylis"	"Helicostylis_pedunculata"	"Tropical"	2.0	8.817183847291002	5.276122	-52.92386	51.29
+"Moraceae"	"Helicostylis"	"Helicostylis_pedunculata"	"Tropical"	3.0	9.326479665185067	5.272333	-52.922291	-19.78
+"Myristicaceae"	"Iryanthera"	"Iryanthera_hostmannii"	"Tropical"	1.0	11.172677005051053	5.279217	-52.92597	35.1
+"Myristicaceae"	"Iryanthera"	"Iryanthera_hostmannii"	"Tropical"	2.0	11.96845172051053	5.279253	-52.925969	30.44
+"Myristicaceae"	"Iryanthera"	"Iryanthera_hostmannii"	"Tropical"	3.0	11.331831948142948	5.279123	-52.925951	0.97
+"Myristicaceae"	"Iryanthera"	"Iryanthera_sagotiana"	"Tropical"	1.0	8.91267681314614	5.277261	-52.924185	-10.05
+"Myristicaceae"	"Iryanthera"	"Iryanthera_sagotiana"	"Tropical"	2.0	13.719156094521379	5.261379	-52.928005	-71.99
+"Myristicaceae"	"Iryanthera"	"Iryanthera_sagotiana"	"Tropical"	3.0	10.758874153012124	5.276515	-52.925037	11.25
+"Bignoniaceae"	"Jacaranda"	"Jacaranda_copaia"	"Tropical"	1.0	11.427324913998085	5.271936	-52.922718	18.25
+"Bignoniaceae"	"Jacaranda"	"Jacaranda_copaia"	"Tropical"	2.0	12.032113697747286	5.268762	-52.924288	14.19
+"Bignoniaceae"	"Jacaranda"	"Jacaranda_copaia"	"Tropical"	3.0	11.5546488684716	5.246879	-52.906827	10.41
+"Apocynaceae"	"Lacmellea"	"Lacmellea_aculeata"	"Tropical"	1.0	12.573240504259733	5.274923	-52.922564	5.65
+"Apocynaceae"	"Lacmellea"	"Lacmellea_aculeata"	"Tropical"	2.0	10.695212175775367	5.261781	-52.927641	2.22
+"Apocynaceae"	"Lacmellea"	"Lacmellea_aculeata"	"Tropical"	3.0	9.994930426171027	5.275732	-52.925146	-6.51
+"Melastomataceae"	"Miconia"	"Miconia_acuminata"	"Tropical"	1.0	16.233804195373324	5.271989	-52.922674	-2.6
+"Melastomataceae"	"Miconia"	"Miconia_acuminata"	"Tropical"	2.0	13.719156094521379	5.272144	-52.922743	2.97
+"Melastomataceae"	"Miconia"	"Miconia_acuminata"	"Tropical"	3.0	10.185916357881302	5.272457	-52.922913	11.77
+"Euphorbiaceae"	"Maprounea"	"Maprounea_guianensis"	"Tropical"	1.0	11.109015027814294	5.24811	-52.907081	-7.72
+"Euphorbiaceae"	"Maprounea"	"Maprounea_guianensis"	"Tropical"	2.0	10.949860084722399	5.248196	-52.907439	-14.37
+"Euphorbiaceae"	"Maprounea"	"Maprounea_guianensis"	"Tropical"	3.0	9.5811275741321	5.248286	-52.907439	-17.92
+"Sapotaceae"	"Micropholis"	"Micropholis_guyanensis"	"Tropical"	1.0	8.880845824527759	5.279369	-52.925647	83.1
+"Sapotaceae"	"Micropholis"	"Micropholis_guyanensis"	"Tropical"	2.0	14.32394487827058	5.276461	-52.925058	9.74
+"Sapotaceae"	"Micropholis"	"Micropholis_guyanensis"	"Tropical"	3.0	9.740282517223996	5.279149	-52.925693	10.42
+"Annonaceae"	"Oxandra"	"Oxandra_asbeckii"	"Tropical"	1.0	14.132958946560306	5.276202	-52.923779	8.73
+"Annonaceae"	"Oxandra"	"Oxandra_asbeckii"	"Tropical"	2.0	10.727043164393747	5.276217	-52.923815	0.73
+"Annonaceae"	"Oxandra"	"Oxandra_asbeckii"	"Tropical"	3.0	13.591832140047863	5.27646	-52.924163	12.64
+"Burseraceae"	"Protium"	"Protium_subserratum"	"Tropical"	1.0	12.573240504259733	5.276235	-52.92392	0.65
+"Burseraceae"	"Protium"	"Protium_subserratum"	"Tropical"	2.0	9.899437460315891	5.276274	-52.923888	8.89
+"Burseraceae"	"Protium"	"Protium_subserratum"	"Tropical"	3.0	9.931268448934269	5.276482	-52.924104	10.55
+"Anacardiaceae"	"Tapirira"	"Tapirira_guianensis"	"Tropical"	1.0	22.759156862141033	5.266931	-52.924513	33.84
+"Anacardiaceae"	"Tapirira"	"Tapirira_guianensis"	"Tropical"	2.0	17.57070571734525	5.267981	-52.926854	17.77
+"Anacardiaceae"	"Tapirira"	"Tapirira_guianensis"	"Tropical"	3.0	23.23662169141672	5.268279	-52.926785	13.87
+"Fabaceae"	"Tachigali"	"Tachigali_melinonii"	"Tropical"	1.0	19.38507206859285	5.275524	-52.924208	-16.76
+"Fabaceae"	"Tachigali"	"Tachigali_melinonii"	"Tropical"	2.0	15.947325297807915	5.271261	-52.923412	21.15
+"Fabaceae"	"Tachigali"	"Tachigali_melinonii"	"Tropical"	3.0	15.278874536821952	5.271217	-52.923277	19.76
+"Fabaceae"	"Vouacapoua"	"Vouacapoua_americana"	"Tropical"	1.0	10.376902289591577	5.276261	-52.923919	0.0
+"Fabaceae"	"Vouacapoua"	"Vouacapoua_americana"	"Tropical"	2.0	10.408733278209956	5.276607	-52.923592	9.86
+"Fabaceae"	"Vouacapoua"	"Vouacapoua_americana"	"Tropical"	3.0	11.5546488684716	5.2774	-52.923596	29.26
+"Hypericaceae"	"Vismia"	"Vismia_sessilifolia"	"Tropical"	1.0	16.870423967740905	5.272629	-52.923018	-2.68
+"Hypericaceae"	"Vismia"	"Vismia_sessilifolia"	"Tropical"	2.0	11.90478974327377	5.248408	-52.907275	-5.69
+"Hypericaceae"	"Vismia"	"Vismia_sessilifolia"	"Tropical"	3.0	12.827888413206765	5.248532	-52.907387	-8.69
+"Fabaceae"	"Bocoa"	"Bocoa_prouacensis"	"Tropical"	1.0	33.390707060679645	5.261343	-52.927964	35.28
+"Fabaceae"	"Bocoa"	"Bocoa_prouacensis"	"Tropical"	2.0	32.563101356601784	5.260369	-52.92969	-11.23
+"Fabaceae"	"Bocoa"	"Bocoa_prouacensis"	"Tropical"	3.0	27.75662207522655	5.276892	-52.923709	22.93
+"Malvaceae"	"Catostemma"	"Catostemma_fragrans"	"Tropical"	1.0	14.483099821362476	5.2719	-52.923922	17.26
+"Malvaceae"	"Catostemma"	"Catostemma_fragrans"	"Tropical"	2.0	10.472395255446713	5.2719	-52.923922	17.26
+"Malvaceae"	"Catostemma"	"Catostemma_fragrans"	"Tropical"	3.0	8.021409131831525	5.26124	-52.928459	-3.0
+"Sapindaceae"	"Cupania"	"Cupania_rubiginosa"	"Tropical"	1.0	9.23098669932993	5.277021	-52.924117	0.97
+"Sapindaceae"	"Cupania"	"Cupania_rubiginosa"	"Tropical"	2.0	8.244226052160178	5.273899	-52.922986	9.56
+"Sapindaceae"	"Cupania"	"Cupania_rubiginosa"	"Tropical"	3.0	9.135493733474792	5.273943	-52.923471	13.91
+"Cordiaceae"	"Cordia"	"Cordia_sagotii"	"Tropical"	1.0	9.963099437552648	5.268338	-52.926707	36.04
+"Cordiaceae"	"Cordia"	"Cordia_sagotii"	"Tropical"	2.0	18.334649444186343	5.268979	-52.927068	25.75
+"Cordiaceae"	"Cordia"	"Cordia_sagotii"	"Tropical"	3.0	12.000282709128909	5.268962	-52.927294	19.73
+"Urticaceae"	"Cecropia"	"Cecropia_sciadophylla"	"Tropical"	1.0	17.82535362629228	5.274499	-52.923861	-2.31
+"Urticaceae"	"Cecropia"	"Cecropia_sciadophylla"	"Tropical"	2.0	16.838592979122527	5.274669	-52.923937	-8.13
+"Urticaceae"	"Cecropia"	"Cecropia_sciadophylla"	"Tropical"	3.0	30.65324203949904	5.274039	-52.923272	5.3
+"Fabaceae"	"Dicorynia"	"Dicorynia_guianensis"	"Tropical"	1.0	62.99352647577218	5.260377	-52.929457	6.66
+"Fabaceae"	"Dicorynia"	"Dicorynia_guianensis"	"Tropical"	2.0	56.97746962689853	5.260459	-52.929581	11.73
+"Fabaceae"	"Dicorynia"	"Dicorynia_guianensis"	"Tropical"	3.0	69.10507629050096	5.260344	-52.929684	13.09
+"Fabaceae"	"Eperua"	"Eperua_falcata"	"Tropical"	1.0	57.13662456999043	5.259977	-52.92999	3.47
+"Fabaceae"	"Eperua"	"Eperua_falcata"	"Tropical"	2.0	62.38873769202297	5.258942	-52.929842	-4.38
+"Fabaceae"	"Eperua"	"Eperua_falcata"	"Tropical"	3.0	35.1414114346905	5.259793	-52.930028	5.24
+"Fabaceae"	"Eperua"	"Eperua_grandiflora"	"Tropical"	1.0	51.2478916755903	5.259184	-52.931055	1.65
+"Fabaceae"	"Eperua"	"Eperua_grandiflora"	"Tropical"	2.0	44.08591923645501	5.25912	-52.930971	1.73
+"Fabaceae"	"Eperua"	"Eperua_grandiflora"	"Tropical"	3.0	49.115215438158906	5.276921	-52.924011	20.47
+"Lecythidaceae"	"Eschweilera"	"Eschweilera_sagotiana"	"Tropical"	1.0	28.902537665488193	5.261403	-52.927902	35.91
+"Lecythidaceae"	"Eschweilera"	"Eschweilera_sagotiana"	"Tropical"	2.0	41.730426078694954	5.261065	-52.928084	4.97
+"Lecythidaceae"	"Eschweilera"	"Eschweilera_sagotiana"	"Tropical"	3.0	52.6166241861806	5.260974	-52.928139	46.53
+"Vochysiaceae"	"Erisma"	"Erisma_uncinatum"	"Tropical"	1.0	13.814649060376516	5.273576	-52.923751	6.28
+"Vochysiaceae"	"Erisma"	"Erisma_uncinatum"	"Tropical"	2.0	7.002817496043395	5.273689	-52.923792	-1.58
+"Vochysiaceae"	"Erisma"	"Erisma_uncinatum"	"Tropical"	3.0	13.782818071758136	5.273425	-52.923717	-1.06
+"Lecythidaceae"	"Gustavia"	"Gustavia_hexapetala"	"Tropical"	1.0	12.095775674984045	5.273107	-52.923979	20.44
+"Lecythidaceae"	"Gustavia"	"Gustavia_hexapetala"	"Tropical"	2.0	8.880845824527759	5.272827	-52.923912	13.26
+"Lecythidaceae"	"Gustavia"	"Gustavia_hexapetala"	"Tropical"	3.0	18.939438227935547	5.275349	-52.924589	28.11
+"Fabaceae"	"Hymenolobium"	"Hymenolobium_flavum"	"Tropical"	1.0	9.421972631040205	5.247261	-52.906933	3.59
+"Fabaceae"	"Hymenolobium"	"Hymenolobium_flavum"	"Tropical"	2.0	16.488452104320356	5.247631	-52.906905	-2.61
+"Fabaceae"	"Hymenolobium"	"Hymenolobium_flavum"	"Tropical"	3.0	21.390424351550735	5.248388	-52.90787	-17.51
+"Linaceae"	"Hebepetalum"	"Hebepetalum_humiriifolium"	"Tropical"	1.0	8.976338790382897	5.271524	-52.923457	9.49
+"Linaceae"	"Hebepetalum"	"Hebepetalum_humiriifolium"	"Tropical"	2.0	8.244226052160178	5.271552	-52.923379	17.44
+"Linaceae"	"Hebepetalum"	"Hebepetalum_humiriifolium"	"Tropical"	3.0	7.798592211502871	5.27557	-52.922353	25.67
+"Chrysobalanaceae"	"Licania"	"Licania_alba"	"Tropical"	1.0	13.464508185574346	5.27663	-52.923896	31.5
+"Chrysobalanaceae"	"Licania"	"Licania_alba"	"Tropical"	2.0	9.294648676566688	5.276712	-52.923647	-7.99
+"Chrysobalanaceae"	"Licania"	"Licania_alba"	"Tropical"	3.0	13.432677196955968	5.27659	-52.924586	33.07
+"Lecythidaceae"	"Lecythis"	"Lecythis_poiteaui"	"Tropical"	1.0	19.639719977539887	5.278132	-52.921891	32.54
+"Lecythidaceae"	"Lecythis"	"Lecythis_poiteaui"	"Tropical"	2.0	28.39324184759413	5.277977	-52.921588	4.1
+"Lecythidaceae"	"Lecythis"	"Lecythis_poiteaui"	"Tropical"	3.0	36.89211580870134	5.277464	-52.921241	28.33
+"Salicaceae"	"Laetia"	"Laetia_procera"	"Tropical"	1.0	15.501691457150606	5.27446	-52.924009	-37.3
+"Salicaceae"	"Laetia"	"Laetia_procera"	"Tropical"	2.0	12.859719401825144	5.273296	-52.923548	-31.17
+"Salicaceae"	"Laetia"	"Laetia_procera"	"Tropical"	3.0	10.949860084722399	5.269762	-52.924195	14.38
+"Chrysobalanaceae"	"Parinari"	"Parinari_campestris"	"Tropical"	1.0	7.480282325319081	5.272477	-52.922917	27.83
+"Chrysobalanaceae"	"Parinari"	"Parinari_campestris"	"Tropical"	2.0	9.963099437552648	5.273501	-52.923816	6.43
+"Chrysobalanaceae"	"Parinari"	"Parinari_campestris"	"Tropical"	3.0	11.013522061959158	5.273515	-52.923806	6.65
+"Sapotaceae"	"Pradosia"	"Pradosia_cochlearia"	"Tropical"	1.0	64.45775195221762	5.261259	-52.928065	14.93
+"Sapotaceae"	"Pradosia"	"Pradosia_cochlearia"	"Tropical"	2.0	58.887328944001275	5.26106	-52.927964	30.67
+"Sapotaceae"	"Pradosia"	"Pradosia_cochlearia"	"Tropical"	3.0	65.2535266676771	5.260405	-52.929425	8.15
+"Fabaceae"	"Limadendron"	"Limadendron_hostmannii"	"Tropical"	1.0	9.867606471697512	5.274789	-52.923836	-10.47
+"Fabaceae"	"Limadendron"	"Limadendron_hostmannii"	"Tropical"	2.0	10.249578335118061	5.274801	-52.923786	-18.31
+"Fabaceae"	"Limadendron"	"Limadendron_hostmannii"	"Tropical"	3.0	12.032113697747286	5.274634	-52.923794	-11.87
+"Rubiaceae"	"Posoqueria"	"Posoqueria_latifolia"	"Tropical"	1.0	8.276057040778557	5.276461	-52.923964	12.19
+"Rubiaceae"	"Posoqueria"	"Posoqueria_latifolia"	"Tropical"	2.0	8.658028904199107	5.274933	-52.922455	-1.81
+"Rubiaceae"	"Posoqueria"	"Posoqueria_latifolia"	"Tropical"	3.0	12.159437652220806	5.261041	-52.928379	-14.31
+"Burseraceae"	"Protium"	"Protium_opacum_subsp_rabelianum "	"Tropical"	1.0	16.615776058793873	5.276347	-52.923899	17.28
+"Burseraceae"	"Protium"	"Protium_opacum_subsp_rabelianum "	"Tropical"	2.0	16.201973206754946	5.276396	-52.923902	19.57
+"Burseraceae"	"Protium"	"Protium_opacum_subsp_rabelianum "	"Tropical"	3.0	11.650141834326739	5.276731	-52.923521	3.78
+"Peraceae"	"Pogonophora"	"Pogonophora_schomburgkiana"	"Tropical"	1.0	12.350423583931077	5.276511	-52.924157	47.21
+"Peraceae"	"Pogonophora"	"Pogonophora_schomburgkiana"	"Tropical"	2.0	14.610423775835992	5.276896	-52.923592	12.22
+"Peraceae"	"Pogonophora"	"Pogonophora_schomburgkiana"	"Tropical"	3.0	14.32394487827058	5.277215	-52.923878	18.93
+"Vochysiaceae"	"Qualea"	"Qualea_rosea"	"Tropical"	1.0	10.249578335118061	5.27631	-52.923888	13.88
+"Vochysiaceae"	"Qualea"	"Qualea_rosea"	"Tropical"	2.0	10.185916357881302	5.268201	-52.92664	36.1
+"Vochysiaceae"	"Qualea"	"Qualea_rosea"	"Tropical"	3.0	16.32929716122846	5.268084	-52.926569	42.53
+"Simaroubaceae"	"Homalolepis"	"Homalolepis_cedron"	"Tropical"	1.0	9.103662744856415	5.276645	-52.923794	43.25
+"Simaroubaceae"	"Homalolepis"	"Homalolepis_cedron"	"Tropical"	2.0	10.599719209920229	5.276701	-52.923733	49.75
+"Simaroubaceae"	"Homalolepis"	"Homalolepis_cedron"	"Tropical"	3.0	9.676620539987237	5.276644	-52.923842	44.93
+"Clusiaceae"	"Symphonia"	"Symphonia_globulifera"	"Tropical"	1.0	11.90478974327377	5.27643	-52.923716	21.37
+"Clusiaceae"	"Symphonia"	"Symphonia_globulifera"	"Tropical"	2.0	13.65549411728462	5.276888	-52.92364	6.32
+"Clusiaceae"	"Symphonia"	"Symphonia_globulifera"	"Tropical"	3.0	13.241691265245693	5.276102	-52.924785	82.99
+"Malvaceae"	"Sterculia"	"Sterculia_pruriens"	"Tropical"	1.0	8.053240120449905	5.276186	-52.923879	-4.44
+"Malvaceae"	"Sterculia"	"Sterculia_pruriens"	"Tropical"	2.0	8.148733086305041	5.277006	-52.92379	15.14
+"Malvaceae"	"Sterculia"	"Sterculia_pruriens"	"Tropical"	3.0	12.063944686365666	5.277028	-52.924283	5.42
+"Dichapetalaceae"	"Tapura"	"Tapura_capitulifera"	"Tropical"	1.0	27.979438995555203	5.274152	-52.923081	-0.77
+"Dichapetalaceae"	"Tapura"	"Tapura_capitulifera"	"Tropical"	2.0	19.703381954776642	5.273849	-52.923317	6.1
+"Dichapetalaceae"	"Tapura"	"Tapura_capitulifera"	"Tropical"	3.0	19.576058000303128	5.274099	-52.923246	-9.37
+"Myristicaceae"	"Virola"	"Virola_michelii"	"Tropical"	1.0	32.53127036798341	5.261376	-52.928113	25.66
+"Myristicaceae"	"Virola"	"Virola_michelii"	"Tropical"	2.0	49.433525324342696	5.276766	-52.923552	43.73
+"Myristicaceae"	"Virola"	"Virola_michelii"	"Tropical"	3.0	43.51296144132418	5.278385	-52.924508	21.45
+"Fabaceae"	"Inga"	"Inga_alba"	"Tropical"	1.0	17.443381762871727	5.26836	-52.927244	27.87
+"Fabaceae"	"Inga"	"Inga_alba"	"Tropical"	2.0	12.095775674984045	5.268152	-52.926725	43.03
+"Fabaceae"	"Inga"	"Inga_alba"	"Tropical"	3.0	25.878593746742183	5.268596	-52.924303	7.98
+"Annonaceae"	"Xylopia"	"Xylopia_nitida"	"Tropical"	1.0	9.5811275741321	5.276555	-52.923633	7.45
+"Annonaceae"	"Xylopia"	"Xylopia_nitida"	"Tropical"	2.0	8.403380995252073	5.276668	-52.923635	22.56
+"Annonaceae"	"Xylopia"	"Xylopia_nitida"	"Tropical"	3.0	18.366480432804725	5.275044	-52.924218	-24.21
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					
+""	""	""	""					

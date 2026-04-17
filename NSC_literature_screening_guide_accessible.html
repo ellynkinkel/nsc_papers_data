@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSC Literature Screening Guide</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --accent: #004b91;
+      --border: #c9c9c9;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+      font-size: 24px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+      word-spacing: 0.08em;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 28px 84px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-top: 0;
+    }
+
+    h2 {
+      margin-top: 1.7em;
+      padding-top: 0.4em;
+      border-top: 3px solid var(--border);
+      font-size: 1.6rem;
+    }
+
+    h3 {
+      margin-top: 1.3em;
+      font-size: 1.25rem;
+    }
+
+    p, li {
+      max-width: 62ch;
+    }
+
+    ul {
+      padding-left: 1.6rem;
+    }
+
+    li {
+      margin-bottom: 0.6em;
+    }
+
+    code {
+      font-size: 0.9em;
+      background: #f2f2f2;
+      padding: 0.15em 0.3em;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .note {
+      padding: 18px 20px;
+      border: 2px solid var(--border);
+      background: #fff;
+      max-width: 62ch;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NSC Literature Screening Guide</h1>
+    <div class="note">
+      This version is meant to be visibly more accessible than the Markdown file. If the text does
+      not look larger and more spacious, you are probably still viewing the Markdown document
+      instead of this HTML version.
+    </div>
+    <p>
+      This guide is the readable companion to the screening spreadsheet in
+      <a href="NSC_literature_screening_template.csv">NSC_literature_screening_template.csv</a>.
+      The spreadsheet is useful for sorting and filtering, but this guide explains how to use the
+      columns consistently.
+    </p>
+
+    <h2>Purpose Of The Screening Sheet</h2>
+    <p>
+      The main question behind your screening process is not simply, “Is this an NSC paper?” It is:
+    </p>
+    <p><strong>Does this paper help me build, justify, or interpret a model of <code>f(timestamp, species, tissue, range) -&gt; NSC concentration</code>?</strong></p>
+    <p>
+      Some studies are worth keeping because they directly sample within a day. Others are worth
+      keeping because they document how researchers standardize sampling time, compare organs, or
+      pair NSC with physiological or environmental variables that may improve timestamp-based models.
+    </p>
+
+    <h2>How To Use The Main Columns</h2>
+
+    <h3><code>priority_bucket</code></h3>
+    <ul>
+      <li><strong>high:</strong> directly relevant to timestamp or diel modeling</li>
+      <li><strong>medium:</strong> useful for repeated temporal structure, organ differences, or time-of-day effects</li>
+      <li><strong>low:</strong> useful background, but not central</li>
+      <li><strong>anchor:</strong> methods or conceptual papers you want in the review regardless</li>
+      <li><strong>adjacent:</strong> salinity, hydraulics, or ecosystem framing papers</li>
+    </ul>
+
+    <h3><code>relevance_to_timestamp_model</code></h3>
+    <ul>
+      <li><strong>direct:</strong> repeated within-day sampling or explicit diel curves</li>
+      <li><strong>indirect-but-useful:</strong> helpful for temporal structure, tissue contrasts, or time-of-day handling</li>
+      <li><strong>context-only:</strong> methods, synthesis, or conceptual framing</li>
+      <li><strong>salinity-context:</strong> useful mainly for environmental framing</li>
+    </ul>
+
+    <h3><code>temporal_resolution</code></h3>
+    <p>Use the most specific description the paper supports, such as:</p>
+    <ul>
+      <li><code>hourly</code></li>
+      <li><code>multiple times within one day</code></li>
+      <li><code>predawn/midday</code></li>
+      <li><code>weekly</code></li>
+      <li><code>monthly</code></li>
+      <li><code>seasonal repeated sampling</code></li>
+      <li><code>cross-sectional</code></li>
+    </ul>
+
+    <h3><code>exact_clock_time_recorded</code></h3>
+    <p>
+      Mark this as <strong>yes</strong> only if the paper reports actual clock times or tight
+      windows such as <code>03:30-05:30</code> or <code>11:00-14:30</code>.
+    </p>
+
+    <h3><code>time_of_day_handling</code></h3>
+    <p>Note how the paper treats diurnal variation. Examples:</p>
+    <ul>
+      <li><code>explicit diel sampling</code></li>
+      <li><code>sampled before sunrise to minimize diurnal effects</code></li>
+      <li><code>predawn and midday physiology measured</code></li>
+      <li><code>fixed morning sampling</code></li>
+      <li><code>not reported</code></li>
+    </ul>
+
+    <h3><code>day_of_year_handling</code></h3>
+    <p>
+      Use this to describe whether the paper captures seasonality by exact date, month, season,
+      phenological phase, or repeated campaigns over one or more years.
+    </p>
+
+    <h3><code>tissue_types</code></h3>
+    <p>Record every tissue the study includes, using the paper’s terminology where possible.</p>
+    <ul>
+      <li><code>leaf</code></li>
+      <li><code>twig xylem</code></li>
+      <li><code>twig phloem</code></li>
+      <li><code>branch</code></li>
+      <li><code>stem</code></li>
+      <li><code>sapwood</code></li>
+      <li><code>bark</code></li>
+      <li><code>root</code></li>
+    </ul>
+
+    <h2>Suggested Decision Rules</h2>
+
+    <h3>Include Immediately</h3>
+    <ul>
+      <li>studies trees or woody perennials</li>
+      <li>measures NSC directly</li>
+      <li>includes repeated sampling over time</li>
+      <li>reports diel, diurnal, predawn, midday, before sunrise, or hourly sampling</li>
+      <li>compares multiple tissues</li>
+      <li>pairs NSC with water potential or other physiological variables</li>
+    </ul>
+
+    <h3>Read Soon But Not First</h3>
+    <ul>
+      <li>seasonal rather than diel</li>
+      <li>clear organ comparisons but limited time-of-day detail</li>
+      <li>woody plants but not trees</li>
+      <li>environmental gradients relevant to your system</li>
+    </ul>
+
+    <h3>Keep In A Separate Context Folder</h3>
+    <ul>
+      <li>methods papers</li>
+      <li>broad conceptual reviews</li>
+      <li>salinity-related papers that are not NSC-focused</li>
+      <li>stand dynamics, hydraulics, or growth papers</li>
+    </ul>
+
+    <h2>A Simple Reading Order</h2>
+    <ol>
+      <li>Direct diel or high-resolution temporal papers</li>
+      <li>Papers that explicitly report predawn and midday handling</li>
+      <li>Repeated seasonal multi-tissue studies</li>
+      <li>Salinity-adjacent framing papers</li>
+      <li>Methods and conceptual reviews</li>
+    </ol>
+
+    <h2>What A Good Paper Gives You</h2>
+    <ul>
+      <li>How strong within-day NSC variation is relative to seasonal variation</li>
+      <li>Whether leaves and stems behave differently across the same day</li>
+      <li>How much time-of-day handling matters for comparing species or sites</li>
+      <li>Which physiological variables make timestamp-level predictions more interpretable</li>
+      <li>Whether time can be represented as a smooth continuous process instead of a few factor levels</li>
+    </ul>
+  </main>
+</body>
+</html>

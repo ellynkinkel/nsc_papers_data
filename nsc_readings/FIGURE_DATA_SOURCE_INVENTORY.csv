@@ -1,0 +1,15 @@
+paper,status,source_type,source_url,local_artifact,notes
+Ahmed et al. 2023,lead_found,supplementary_data,https://doi.org/10.1016/j.foreco.2023.120954,,PDF says data shared with manuscript and supplementary data at article DOI; no standalone dataset recovered
+Blumstein et al. 2024,lead_found,supporting_information,,,"PDF says all data are in main text or supporting information; no separate repository located"
+Davidson et al. 2021,lead_found,interactive_site,https://zlab-carb-observatory.herokuapp.com/,/Users/ellynkinkel/Documents/New project/nsc_readings/figure_data_sources/davidson_2021_carb_observatory.html,Interactive CA Carbohydrate Observatory site located; no bulk data export recovered in this pass
+Gersony et al. 2020,no_public_dataset_found,supplement_only,,,"Supplemental figure/table/methods references found, but no public raw dataset located"
+Guo et al. 2020,recovered,zenodo_dataset,https://doi.org/10.5281/zenodo.3647619,/Users/ellynkinkel/Documents/New project/nsc_readings/figure_data_sources/guo_2020_zenodo_files_archive.zip,Archive includes data_NSC.Rdata data_predawn.Rdata data_allometry.Rdata and scripts
+Hartmann and Trumbore 2016,not_applicable,review_article,,,"Review article; no single underlying figure dataset expected"
+He et al. 2020,lead_found,data_portal,http://geodata.pku.edu.cn/,/Users/ellynkinkel/Documents/New project/nsc_readings/figure_data_sources/he_2020_geodata_portal.html,PDF says data accessible at portal or by contacting corresponding author; direct file not isolated
+Mo et al. 2020,lead_found,dryad_plus_appendix,,"/Users/ellynkinkel/Documents/New project/nsc_readings/figure_data_sources/mo_2020_dryad_landing.html","Search results say data publicly archived in Dryad and Appendix S1 contains additional data; direct archive unresolved"
+Peltier et al. 2021,lead_found,supplementary_code_and_tables,,,"Supplementary Table S1 and model code in Supplementary Material A1 at Tree Physiology Online; no standalone raw dataset recovered"
+Ramirez et al. 2024,recovered,github_repo,https://github.com/dylancraven/Traits_NSC/tree/main,/Users/ellynkinkel/Documents/New project/nsc_readings/figure_data_sources/ramirez_2024_Traits_NSC_main.zip,Archive contains RData objects and analysis scripts
+Signori-Muller et al. 2021,recovered,forestplots_package,https://forestplots.net/data-packages/signori-muller-et-al-2021,/Users/ellynkinkel/Documents/New project/nsc_readings/figure_data_sources/signori_muller_2021_data.xlsx,Direct xlsx data package downloaded
+Tixier et al. 2018,no_public_dataset_found,supplement_only,,,"Supplemental figures found, but no public raw dataset located"
+Yoshikai et al. 2022,recovered,zenodo_code_archive,https://doi.org/10.5281/zenodo.6388269,/Users/ellynkinkel/Documents/New project/nsc_readings/figure_data_sources/yoshikai_2022_SEIB_mangrove_v1.0.0.zip,Recovered publication-linked code archive from Zenodo
+Zhang et al. 2022,recovered,inrae_dataset,https://doi.org/10.15454/MU0HXX,/Users/ellynkinkel/Documents/New project/nsc_readings/figure_data_sources/zhang_2022_leaf_stem_root_trait_data.tab,Direct tabular dataset recovered from repository API

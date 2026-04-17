@@ -1,0 +1,8 @@
+paper,key_file,has_time,has_species,has_tissue,has_environment_context,has_nsc,response_or_key_fields,best_modeling_use
+Guo et al. 2020,data_NSC.Rdata,yes,limited,yes,yes,yes,"dt; date; ShrubID; l_ss; l_st; s_ss; s_st; pd_0:pd_10; maxT_0:maxT_7; pmaxT_1:pmaxT_7","Best recovered external template for timestamp-aware NSC plus hydraulic covariates"
+Ramirez et al. 2024,NSC_trts_fastslow_clean.RData,no,yes,yes,yes,yes,"Species; Family; Genus; Organ; Season; Biome; Concen; H; Leaf.habit; FS.1; FS.2","Best for hierarchical structure across species tissues and environments"
+Signori-Muller et al. 2021,signori_muller_2021_data.xlsx,likely,yes,yes,yes,yes,"Data sheet with field NSC and site context; workbook also has Citation and Abreviation sheets","Best for field stress-context and predawn baseline thinking"
+Zhang et al. 2022,zhang_2022_leaf_stem_root_trait_data.tab,no,yes,partial,yes,no,"Family; Genus; Speciesname; Climate; Treenumber; DBH; Latitude; Longitude; Altitude","Useful for species and climate metadata rather than NSC dynamics"
+Yoshikai et al. 2022,yoshikai_2022_SEIB_mangrove_v1.0.0.zip,yes,model_based,model_based,yes,model_based,"jra55_out.csv; parameter_mangrove.txt; tide.txt; climate and CO2 inputs","Useful for process-model environmental forcing context, not direct NSC observations"
+Davidson et al. 2021,CA Carbohydrate Observatory lead,likely,yes,yes,likely,yes,"interactive observatory site","Promising lead for tissue-by-time data if downloadable values can be extracted"
+He et al. 2020,PKU geodata portal lead,unknown,likely,yes,yes,yes,"portal-linked organ-level drought context","Potential source for tissue-by-stress priors once exact dataset is isolated"

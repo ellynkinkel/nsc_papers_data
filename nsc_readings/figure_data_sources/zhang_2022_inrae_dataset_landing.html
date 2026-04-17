@@ -1,0 +1,1604 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head id="j_idt21"><script>
+    var _paq = window._paq = window._paq || [];
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    _paq.push(['HeatmapSessionRecording::disable']);
+    _paq.push(["setDoNotTrack", true]);
+    (function() {
+      var u="//matomo9.ethibox.fr/";
+      _paq.push(['setTrackerUrl', u+'matomo.php']);
+      _paq.push(['setSiteId', '5']);
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+</script>
+<style>
+    #dvfooter button#tracking-manager {
+        background: none;
+        border: none;
+        color: #337ab7;
+    }
+    #dvfooter button#tracking-manager:hover {
+        cursor: pointer;
+        text-decoration: underline;
+    }
+    #dvfooter #tracking-modal {
+        visibility: hidden;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgb(0, 0, 0);
+        background-color: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transform: scale(1.1);
+        transition: visibility 0s linear 0.25s, opacity 0.25s 0s, transform 0.25s;
+        z-index: 1000;
+    }
+    #dvfooter #tracking-modal.show-modal {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1.0);
+        transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
+    }
+    #dvfooter #tracking-modal .modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        background-color: #fefefe;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        transform: translate(-50%, -50%);
+    }
+    #dvfooter #tracking-modal .modal-content .modal-header {
+        padding: 2px 16px;
+    }
+    #dvfooter #tracking-modal .modal-content .modal-header .close {
+        color: black;
+        cursor: pointer;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+    }
+    #dvfooter #tracking-modal .modal-content .modal-header .close:hover,
+    #dvfooter #tracking-modal .modal-content .modal-header .close:focus {
+        color: black;
+        text-decoration: none;
+    }
+    #dvfooter #tracking-modal .modal-content .modal-body {
+        border-top: 1px solid #e0e0e0;
+        padding: 10px 16px;
+    }
+    #dvfooter #tracking-modal .modal-content .modal-body iframe {
+        border: 0;
+        width: 100%;
+    }
+    #dvfooter #tracking-modal .modal-content .modal-body span,
+    #dvfooter #tracking-modal .modal-content .modal-body #text-load-error div {
+        margin-top: 1em;
+        white-space: pre-wrap;
+    }
+    #dvfooter #tracking-modal .modal-content .modal-body label {
+        display: block;
+        font-weight: bold;
+        padding-top: 15px;
+    }
+    #dvfooter #tracking-modal .modal-content .modal-body label input#track-visits {
+        margin-right: 10px;
+    }
+</style>
+<script>
+    "use strict";
+    (() => {
+        const modalTrackingLabels = {
+            "fr": {
+                "title": "Gestion du suivi d'audience",
+                "load-error": "Le chargement du module de suivi d'audience ne c'est pas correctement effectué.\nMerci de recharger la page ultérieurement, ou de vérifier si un outil intégré à votre navigateur n'empêche pas le chargement du module.",
+                "load-error-more-infos": "Vous pourrez trouver plus d'informations sur notre suivi d'audience dans les",
+                "load-error-more-infos-link": "https://recherche.data.gouv.fr/fr/page/conditions-generales-dutilisation",
+                "load-error-more-infos-link-text": "Conditions générales d'utilisation",
+                "dnt": "Nous avons pris en compte le paramétrage de votre navigateur. Vos visites sur ce site ne seront pas enregistrées par notre outil d'analyse internet.\nSi vous souhaitez autoriser le suivi de votre navigation, veuillez enlever le paramètre d'envoi de la requête de votre navigateur \"Interdire le suivi\" ou \"Ne pas me pister\".",
+                "opt-in": "Cookie d'exclusion installé. Vos visites sur ce site ne seront pas enregistrées par notre outil d'analyse internet.\nNote: si vous nettoyez vos cookies et supprimez le cookie d'exclusion, ou bien si vous changez d'ordinateur et/ou de navigateur, il vous faudra de nouveau effectuer la procédure cocher la case d'exclusion.",
+                "checkbox-opt-in": "Vous n'êtes actuellement pas suivi.e. Cochez cette case pour ne plus être exclu.e.",
+                "opt-out": "Vous pouvez vous opposer au suivi de votre navigation sur ce site.\nCela empêchera également Recherche Data Gouv d'apprendre de vos actions et de créer une meilleure expérience pour vous et les autres utilisateurs.",
+                "checkbox-opt-out": "Vous n'êtes pas exclu.e. Décochez cette case pour vous exclure.",
+            },
+            "en": {
+                "title": "Manage tracking",
+                "load-error": "The user analysis module did not load properly.\nPlease reload the page later, or check if a tool integrated to your browser does not prevent the module loading.",
+                "load-error-more-infos": "You may find find more informations about our user analytics into",
+                "load-error-more-infos-link": "https://recherche.data.gouv.fr/fr/page/conditions-generales-dutilisation",
+                "load-error-more-infos-link-text": "General terms and conditions",
+                "dnt": "We have considered your browser settings. Your visits to this web site will not be recorded by our web analysis tool.\nIf you wish to allow tracking, please remove the \"Do Not Track\" setting from your browser.",
+                "opt-in": "Opt-out cookie installed. Your visits to this web site will not be recorded by our web analytics tool.\nNote: if you clean up your cookies and delete the opt-out cookie, or if you change your computer and/or browser, you will need to perform the opt-out procedure again.",
+                "checkbox-opt-in": "You are not currently being tracked. Check this box to stop being excluded.",
+                "opt-out": "You may opt-out of having your browsing on this site tracked.\nThis will also prevent Recherche Data Gouv from learning about your actions and creating a better experience for you and other users.",
+                "checkbox-opt-out": "You are not opted out. Uncheck this box to opt-out.",
+            },
+        }
+
+        function createModalMatomo(lang) {
+            const modal = document.createElement("div");
+            modal.className = "tracking-modal";
+            modal.id = "tracking-modal";
+
+            const modalContent = document.createElement("div");
+            modalContent.className = "modal-content";
+            modal.appendChild(modalContent);
+
+            const modalContentHeader = document.createElement("div");
+            modalContentHeader.className = "modal-header";
+            modalContent.appendChild(modalContentHeader);
+
+            const modalContentHeaderClose = document.createElement("span");
+            modalContentHeaderClose.className = "close";
+            modalContentHeaderClose.innerHTML = "&times;";
+            modalContentHeader.appendChild(modalContentHeaderClose);
+
+            const modalContentHeaderTitle = document.createElement("h2");
+            modalContentHeaderTitle.textContent = modalTrackingLabels[lang]["title"];
+            modalContentHeader.appendChild(modalContentHeaderTitle);
+
+            const modalContentBody = document.createElement("div");
+            modalContentBody.className = "modal-body";
+            modalContent.appendChild(modalContentBody);
+
+            const modalContentBodyNoScript = document.createElement("noscript");
+            modalContentBody.appendChild(modalContentBodyNoScript);
+
+            const modalContentBodyIframe = document.createElement("iframe");
+            modalContentBodyIframe.title = modalTrackingLabels[lang]["title"];
+            modalContentBodyIframe.src = "https://matomo9.ethibox.fr/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=ffffff&fontColor=000000&fontFamily=sans-serif";
+            modalContentBodyNoScript.appendChild(modalContentBodyIframe);
+
+            const modalContentBodyBodyLoadError = document.createElement("div");
+            modalContentBodyBodyLoadError.id = "text-load-error";
+
+            const modalContentBodyTextLoadError = document.createElement("span");
+            modalContentBodyTextLoadError.textContent = modalTrackingLabels[lang]["load-error"];
+            modalContentBodyBodyLoadError.appendChild(modalContentBodyTextLoadError);
+
+            const modalContentBodyMoreInfosLoadError = document.createElement("div");
+            const loadErrorMoreInfos = modalTrackingLabels[lang]["load-error-more-infos"];
+            modalContentBodyMoreInfosLoadError.textContent = loadErrorMoreInfos.endsWith(" ") ? loadErrorMoreInfos : `${loadErrorMoreInfos} `;
+            const modalContentBodyMoreInfosLinkLoadError = document.createElement("a");
+            modalContentBodyMoreInfosLinkLoadError.href = modalTrackingLabels[lang]["load-error-more-infos-link"];
+            modalContentBodyMoreInfosLinkLoadError.title = modalTrackingLabels[lang]["load-error-more-infos-link-text"];
+            modalContentBodyMoreInfosLinkLoadError.textContent = modalTrackingLabels[lang]["load-error-more-infos-link-text"];
+            modalContentBodyMoreInfosLinkLoadError.target = "_blank";
+            modalContentBodyMoreInfosLoadError.appendChild(modalContentBodyMoreInfosLinkLoadError);
+            modalContentBodyBodyLoadError.appendChild(modalContentBodyMoreInfosLoadError);
+
+            modalContentBody.appendChild(modalContentBodyBodyLoadError);
+            const modalContentBodyTextDnT = document.createElement("span");
+            modalContentBodyTextDnT.id = "text-dnt";
+            modalContentBodyTextDnT.classList.add("hidden");
+            modalContentBodyTextDnT.textContent = modalTrackingLabels[lang]["dnt"];
+            modalContentBody.appendChild(modalContentBodyTextDnT);
+
+            const modalContentBodyTextOptIn = document.createElement("span");
+            modalContentBodyTextOptIn.id = "text-opt-in";
+            modalContentBodyTextOptIn.classList.add("hidden");
+            modalContentBodyTextOptIn.textContent = modalTrackingLabels[lang]["opt-in"];
+            modalContentBody.appendChild(modalContentBodyTextOptIn);
+
+            const modalContentBodyTextOptOut = document.createElement("span");
+            modalContentBodyTextOptOut.id = "text-opt-out";
+            modalContentBodyTextOptOut.classList.add("hidden");
+            modalContentBodyTextOptOut.textContent = modalTrackingLabels[lang]["opt-out"];
+            modalContentBody.appendChild(modalContentBodyTextOptOut);
+
+            const modalContentBodyForm = document.createElement("label");
+            modalContentBodyForm.setAttribute("for", "track-visits");
+            modalContentBody.appendChild(modalContentBodyForm);
+
+            const modalContentBodyFormInput = document.createElement("input");
+            modalContentBodyFormInput.id = "track-visits";
+            modalContentBodyFormInput.classList.add("hidden");
+            modalContentBodyFormInput.setAttribute("type", "checkbox");
+            modalContentBodyFormInput.setAttribute("name", "track-visits");
+            modalContentBodyForm.appendChild(modalContentBodyFormInput);
+
+            const modalContentBodyFormOptIn = document.createElement("span");
+            modalContentBodyFormOptIn.id = "label-opt-in";
+            modalContentBodyFormOptIn.classList.add("hidden");
+            modalContentBodyFormOptIn.textContent = modalTrackingLabels[lang]["checkbox-opt-in"];
+            modalContentBodyForm.appendChild(modalContentBodyFormOptIn);
+
+            const modalContentBodyFormOptOut = document.createElement("span");
+            modalContentBodyFormOptOut.id = "label-opt-out";
+            modalContentBodyFormOptOut.classList.add("hidden");
+            modalContentBodyFormOptOut.textContent = modalTrackingLabels[lang]["checkbox-opt-out"];
+            modalContentBodyForm.appendChild(modalContentBodyFormOptOut);
+
+            document.querySelector("#dvfooter").insertAdjacentElement("beforeend", modal);
+        }
+
+        addEventListener("DOMContentLoaded", (event) => {
+            let lang = document.querySelector("html").getAttribute("lang");
+            if (!lang) {
+                lang = "fr"
+            }
+            createModalMatomo(lang);
+
+            const modal = document.getElementById("tracking-modal");
+            const trigger = document.getElementById("tracking-manager");
+            const closeButton = modal.querySelector(".close");
+
+            function toggleModal() {
+                modal.classList.toggle("show-modal");
+            }
+
+            function windowOnClick(event) {
+                if (event.target === modal) {
+                    toggleModal();
+                }
+            }
+
+            function setOptOutText(element) {
+                _paq.push([function() {
+                    const textLoadError = document.getElementById("text-load-error");
+                    const textOptIn = document.getElementById("text-opt-in");
+                    const textOptOut = document.getElementById("text-opt-out");
+                    const labelOptIn = document.getElementById("label-opt-in");
+                    const labelOptOut = document.getElementById("label-opt-out");
+                    if (!textLoadError.classList.contains("hidden")) {
+                        textLoadError.classList.add("hidden");
+                        document.getElementById("track-visits").classList.remove("hidden");
+                    }
+                    if (this.isUserOptedOut()) {
+                        element.checked = false;
+                        if (!textOptOut.classList.contains("hidden")) {
+                            textOptOut.classList.add("hidden");
+                        }
+                        if (!labelOptOut.classList.contains("hidden")) {
+                            labelOptOut.classList.add("hidden");
+                        }
+                        if (textOptIn.classList.contains("hidden")) {
+                            textOptIn.classList.remove("hidden");
+                        }
+                        if (labelOptIn.classList.contains("hidden")) {
+                            labelOptIn.classList.remove("hidden");
+                        }
+                    } else {
+                        element.checked = true;
+                        if (textOptOut.classList.contains("hidden")) {
+                            textOptOut.classList.remove("hidden");
+                        }
+                        if (labelOptOut.classList.contains("hidden")) {
+                            labelOptOut.classList.remove("hidden");
+                        }
+                        if (!textOptIn.classList.contains("hidden")) {
+                            textOptIn.classList.add("hidden");
+                        }
+                        if (!labelOptIn.classList.contains("hidden")) {
+                            labelOptIn.classList.add("hidden");
+                        }
+                    }
+                }]);
+            }
+
+            const checkbox = document.getElementById("track-visits");
+            if (navigator.doNotTrack === "yes" || navigator.doNotTrack === "1") {
+                document.getElementById("text-dnt").classList.remove("hidden");
+                document.getElementById("text-load-error").classList.add("hidden");
+                checkbox.classList.add("hidden");
+            } else {
+                checkbox.addEventListener("click", function() {
+                    if (this.checked) {
+                        _paq.push(['forgetUserOptOut']);
+                    } else {
+                        _paq.push(['optUserOut']);
+                    }
+                    setOptOutText(checkbox);
+                });
+                setOptOutText(checkbox);
+            }
+
+            trigger.addEventListener("click", toggleModal);
+            closeButton.addEventListener("click", toggleModal);
+            window.addEventListener("click", windowOnClick);
+        });
+    })();
+</script>
+<script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "WebSite",
+    "name" : "Entrepôt Recherche Data Gouv",
+    "alternateName" : "Entrepôt Recherche Data Gouv",
+    "url" : "https://entrepot.recherche.data.gouv.fr"
+}
+</script>
+
+            <title>Leaf, stem and root xylem trait data - AMAP</title>
+	    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="description" content="Trait data for leaves, stems and coarse roots for 90 tree species from tropical, Mediterranean and temperate climates" />
+                    <meta name="DC.identifier" content="doi:10.15454/MU0HXX" />
+                    <meta name="DC.type" content="Dataset" />
+                    <meta name="DC.title" content="Leaf, stem and root xylem trait data" />
+                    <meta name="DC.date" content="2022-09-26" />
+                    <meta name="DC.publisher" content="Recherche Data Gouv" />
+                    <meta name="DC.description" content="Trait data for leaves, stems and coarse roots for 90 tree species from tropical, Mediterranean and temperate climates" />
+                        <meta name="DC.creator" content="Zhang, Guangqi" />
+                        <meta name="DC.creator" content="Stokes, Alexia" />
+                        <meta name="DC.subject" content="Earth and Environmental Sciences" />
+                    <meta property="og:title" content="Leaf, stem and root xylem trait data" />
+                    <meta property="og:type" content="article" />
+                    <meta property="og:url" content="https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.15454/MU0HXX" />
+                    <meta property="og:image" content="https://entrepot.recherche.data.gouv.fr/jakarta.faces.resource/images/dataverse-icon-1200.png.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5" />
+                    <meta property="og:site_name" content="Recherche Data Gouv" />
+                    <meta property="og:description" content="Trait data for leaves, stems and coarse roots for 90 tree species from tropical, Mediterranean and temperate climates" />
+                        <meta property="article:author" content="Zhang, Guangqi" />
+                        <meta property="article:author" content="Stokes, Alexia" />
+                    <meta property="article:published_time" content="2022-09-26" />
+                    <script type="application/ld+json">{"@context":"http://schema.org","@type":"Dataset","@id":"https://doi.org/10.15454/MU0HXX","identifier":"https://doi.org/10.15454/MU0HXX","name":"Leaf, stem and root xylem trait data","creator":[{"@type":"Person","givenName":"Guangqi","familyName":"Zhang","affiliation":{"@type":"Organization","name":"University of Montpellier"},"name":"Zhang, Guangqi"},{"@type":"Person","givenName":"Alexia","familyName":"Stokes","affiliation":{"@type":"Organization","name":"INRAE"},"name":"Stokes, Alexia"}],"author":[{"@type":"Person","givenName":"Guangqi","familyName":"Zhang","affiliation":{"@type":"Organization","name":"University of Montpellier"},"name":"Zhang, Guangqi"},{"@type":"Person","givenName":"Alexia","familyName":"Stokes","affiliation":{"@type":"Organization","name":"INRAE"},"name":"Stokes, Alexia"}],"datePublished":"2022-03-01","dateModified":"2022-09-26","version":"4","description":"Trait data for leaves, stems and coarse roots for 90 tree species from tropical, Mediterranean and temperate climates","keywords":["Earth and Environmental Sciences"],"license":"https://spdx.org/licenses/etalab-2.0.html","includedInDataCatalog":{"@type":"DataCatalog","name":"Recherche Data Gouv","url":"https://entrepot.recherche.data.gouv.fr"},"publisher":{"@type":"Organization","name":"Recherche Data Gouv"},"provider":{"@type":"Organization","name":"Recherche Data Gouv"},"distribution":[{"@type":"DataDownload","name":"Gungqi_Zhang_BMC_ Xylem_Stem_Root_Leaf_Trait data.tab","encodingFormat":"text/tab-separated-values","contentSize":29467,"@id":"https://doi.org/10.57745/WFQ9LA","identifier":"https://doi.org/10.57745/WFQ9LA","contentUrl":"https://entrepot.recherche.data.gouv.fr/api/access/datafile/145365"},{"@type":"DataDownload","name":"Xylem_Stem_Root_Leaf_Trait data-1.tab","encodingFormat":"text/tab-separated-values","contentSize":29467,"@id":"https://doi.org/10.15454/MU0HXX/DOH1PX","identifier":"https://doi.org/10.15454/MU0HXX/DOH1PX","contentUrl":"https://entrepot.recherche.data.gouv.fr/api/access/datafile/125201"}]}
+
+                    </script><link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/theme.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces-bootstrap&amp;v=11.0.0" /><link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/primeicons/primeicons.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0" /><script src="/jakarta.faces.resource/omnifaces.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=omnifaces&amp;v=1775570848478"></script><script src="/jakarta.faces.resource/jquery/jquery.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><script src="/jakarta.faces.resource/jquery/jquery-plugins.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><script src="/jakarta.faces.resource/core.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><script src="/jakarta.faces.resource/components.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><link rel="stylesheet" href="/jakarta.faces.resource/components.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0" /><script src="/jakarta.faces.resource/watermark/watermark.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><link rel="stylesheet" href="/jakarta.faces.resource/fileupload/fileupload.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0" /><script src="/jakarta.faces.resource/fileupload/fileupload.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><script src="/jakarta.faces.resource/touch/touchswipe.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><script src="/jakarta.faces.resource/inputmask/inputmask.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><script src="/jakarta.faces.resource/datepicker/datepicker.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=primefaces&amp;v=11.0.0"></script><script type="text/javascript">if(window.PrimeFaces){PrimeFaces.settings.locale='en';PrimeFaces.settings.viewId='/dataset.xhtml';PrimeFaces.settings.contextPath='';PrimeFaces.settings.cookiesSecure=false;}</script>
+        <link rel="apple-touch-icon" sizes="180x180" href="/jakarta.faces.resource/images/fav/apple-touch-icon.png.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/jakarta.faces.resource/images/fav/favicon-16x16.png.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/jakarta.faces.resource/images/fav/favicon-32x32.png.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5" />
+        <link rel="manifest" href="/jakarta.faces.resource/images/fav/site.webmanifest.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5" />
+        <link rel="mask-icon" href="/jakarta.faces.resource/images/fav/safari-pinned-tab.svg.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5" color="#da532c" />
+        <meta name="msapplication-TileColor" content="#da532c" />
+        <meta name="theme-color" content="#ffffff" />
+        <link type="image/png" rel="image_src" href="/jakarta.faces.resource/images/dataverseproject.png.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5" />
+        <link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/bs/css/bootstrap.min.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0" />
+        <link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/bs/css/bootstrap-theme.min.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0" />
+        <link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/css/ie-compat.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0" />
+        <link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/css/owl.carousel.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0" />
+        <link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/css/fontcustom.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0" />
+        <link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/css/socicon.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0" />
+        <link type="text/css" rel="stylesheet" href="/jakarta.faces.resource/css/structure.css.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0" />
+            <style>
+                /* Custom CSS */
+                /* Personnalisation du logo */
+.navbar > .container .navbar-brand, .navbar > .container-fluid .navbar-brand {
+    margin-left: -5px;
+}
+
+#navbarFixed .navbar-brand.custom-logo {
+  height: 49px;
+  padding: 0;
+}
+
+/* Corrige le problème des "placeholder" tronqués par le "float:left" (voir https://github.com/IQSS/dataverse/issues/9246) */
+.ui-autocomplete-input-token {
+    float: none;
+}
+
+/* Prise en compte de la correction CSS incluse en 5.14 pour l'auto-complétion ANR */
+#select2-AgencySelect1-container {
+  max-width: 80%;
+  padding-right: 5px!important;
+}
+
+/* Adapatation de la largueur des div groupant des fichiers par dossiers et libellés, pour la traduction FR */
+#datasetForm .file-sort {
+  max-width: 280px;
+}
+#datasetForm .file-group-by {
+  min-width: 150px;
+}
+
+/* Permet un retour a la ligne des longues chaines de caracteres dans les metadonnees des JDD  */
+table.metadata {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+
+/* US 945 : ne plus afficher la métrique des citations car elle est fausse, corrigé en v6.8 #11535 */
+#datasetCitationActionSummaryBlock #metrics-block .metrics-count-block:is(:last-child) {
+    display: none;
+}
+#datasetCitationActionSummaryBlock #metrics-block .metrics-count-block:nth-child(2) {
+    border-bottom: none !important;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+            </style></head><body>
+	<a href="#content" class="sr-only">Skip to main content</a>
+
+    <nav id="dataverse-header-block"><div id="navbarFixed" class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#topNavBar" aria-pressed="false">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a href="/"><img src="/logos/navbar/logo.svg;jsessionid=dbbe171dffd032de4f63d7fa63a5" alt="Recherche Data Gouv homepage" class="navbar-brand custom-logo" />
+                    </a>
+                </div>
+                <div class="collapse navbar-collapse" id="topNavBar">
+                    <ul class="nav navbar-nav navbar-right">
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Search <b class="caret"></b></a>
+                            <ul class="dropdown-menu navbar-search">
+                                <li>
+                                    <form class="form-inline" role="search">
+                                        <label id="searchNavLabel" class="sr-only" for="navbarsearch">Search</label>
+                                        <div class="input-group">
+                                            <input id="navbarsearch" type="text" class="form-control" size="28" value="" placeholder="Search all dataverses..." />
+                                            <span class="input-group-btn">
+                                                <button type="submit" title="Find" class="btn btn-default bootstrap-button-tooltip" aria-labelledby="searchNavLabel" onclick="window.location='/dataverse/root?q=' + document.getElementById('navbarsearch').value;return false;">
+                                                    <span class="glyphicon glyphicon-search no-text"></span>
+                                                </button>
+                                            </span>
+                                        </div>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li><li><a href="https://recherche.data.gouv.fr/fr/page/a-propos-de-recherche-data-gouv" rel="noopener" target="_blank">About</a></li>
+                        <li><a href="https://recherche.data.gouv.fr/fr/guide/ou-deposer-et-publier-ses-donnees" rel="noopener" target="_blank">User Guide</a>
+                        </li><li><a href="https://recherche.data.gouv.fr/fr/contact" rel="noopener" target="_blank">Support</a></li><li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" title="Language">English <b class="caret"></b></a>
+                            <ul class="dropdown-menu navbar-language">
+<form id="j_idt85" name="j_idt85" method="post" action="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi:10.15454/MU0HXX" class="form-inline" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt85" value="j_idt85" />
+
+                                        <li class="active"><script src="/jakarta.faces.resource/faces.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?ln=jakarta.faces"></script><a href="#" onclick="mojarra.cljs(document.getElementById('j_idt85'),{'j_idt85:j_idt86:0:j_idt88':'j_idt85:j_idt86:0:j_idt88'},'');return false" class="language-menu-link">English</a>
+                                        </li>
+                                        <li><a href="#" onclick="mojarra.cljs(document.getElementById('j_idt85'),{'j_idt85:j_idt86:1:j_idt88':'j_idt85:j_idt86:1:j_idt88'},'');return false" class="language-menu-link">Français</a>
+                                        </li><input type="hidden" name="jakarta.faces.ViewState" id="j_id1:jakarta.faces.ViewState:0" value="8689594048275503268:7251290951464798042" autocomplete="off" />
+</form>
+                            </ul></li>
+                            <li><a href="/dataverseuser.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?editMode=CREATE&amp;redirectPage=%2Fdataset.xhtml%3FpersistentId%3Ddoi%3A10.15454%2FMU0HXX">
+                                    Sign Up
+                                </a>
+                            </li>
+                            <li><a href="/loginpage.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?redirectPage=%2Fdataset.xhtml%3FpersistentId%3Ddoi%3A10.15454%2FMU0HXX">
+                                    Log In
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div></div>
+        
+        <noscript>
+            <div id="noscript-alert" class="bg-danger">
+                <div class="alert container text-danger no-margin-bottom">Please enable JavaScript in your browser. It is required to use most of the features of Dataverse.
+                </div>
+            </div>
+        </noscript>
+<form id="j_idt134" name="j_idt134" method="post" action="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX" class="form-inline" enctype="application/x-www-form-urlencoded" data-partialsubmit="true">
+<input type="hidden" name="j_idt134" value="j_idt134" />
+<div id="status-alert" class="bg-warning">
+                        <div class="alert alert-dismissible container text-warning"><button id="j_idt134:j_idt136:0:closeButton" name="j_idt134:j_idt136:0:closeButton" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only close" onclick="PrimeFaces.ab({s:&quot;j_idt134:j_idt136:0:closeButton&quot;,f:&quot;j_idt134&quot;,u:&quot;j_idt134&quot;});return false;" type="submit"><span class="ui-button-text ui-c">×</span></button><script id="j_idt134:j_idt136:0:closeButton_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_j_idt134_j_idt136_0_closeButton",{id:"j_idt134:j_idt136:0:closeButton"});});</script> Welcome! To start depositing, go to your institutional space or in <a href=https://entrepot.recherche.data.gouv.fr/dataverse/espacegenerique>Espace générique (default space)</a>, then sign-in using the top right menu. (<a href=https://recherche.data.gouv.fr/en/category/3/guide/how-to-choose-a-data-repository target=_blank>Don’t know where to deposit ? Click here.</a>)
+                        </div></div><input type="hidden" name="jakarta.faces.ViewState" id="j_id1:jakarta.faces.ViewState:1" value="8689594048275503268:7251290951464798042" autocomplete="off" />
+</form><div style="background:#FFFFFF;" id="dataverseHeader" class="container bg-muted"><div style="text-align:LEFT;background:#FFFFFF;" class="dataverseHeaderLogo">
+                <img src="/logos/8723/AMAP_full_screen_transparent__EN_LG.png" alt="AMAP logo" /></div>
+            <div class="dataverseHeaderBlock"><div class="dataverseHeaderCell dataverseHeaderName">
+                    <a href="/dataverse/amap" class="dataverseHeaderDataverseName" style="color:#53b317;"><h1>AMAP</h1></a><span style="color:#f7d308;"> (INRAE - Institut National de Recherche pour l’Agriculture, l’alimentation et l’Environnement)</span></div><div class="dataverseHeaderCell dataverseHeaderLink"><a href="http://amap.cirad.fr/" rel="noopener" style="color:#53b317;" target="_blank">botAnique et Mod&eacute;lisation de l'Architecture des Plantes et des v&eacute;g&eacute;tations</a></div>
+            </div></div><div id="breadCrumbPanel"><div id="breadcrumbNavBlock" class="container">
+                <div class="breadcrumbBlock">
+                            <a id="breadcrumbLnk0" href="/dataverse/root">Recherche Data Gouv
+                            </a>
+                </div><span class="breadcrumbCarrot"> &gt; </span>
+                <div class="breadcrumbBlock">
+                            <a id="breadcrumbLnk1" href="/dataverse/inrae">Data INRAE
+                            </a>
+                </div><span class="breadcrumbCarrot"> &gt; </span>
+                <div class="breadcrumbBlock">
+                            <a id="breadcrumbLnk2" href="/dataverse/amap">AMAP
+                            </a>
+                </div><span class="breadcrumbCarrot"> &gt; </span>
+                <div class="breadcrumbBlock">
+                </div></div></div><div id="messagePanel">
+            <div class="container messagePanel">
+            </div></div>
+    </nav>
+        <div class="container" id="content" role="main">
+<form id="datasetForm" name="datasetForm" method="post" action="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi:10.15454/MU0HXX" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="datasetForm" value="datasetForm" />
+<input id="datasetForm:validateFilesOutcome" type="hidden" name="datasetForm:validateFilesOutcome" /><input id="datasetForm:validTermsofAccess" type="hidden" name="datasetForm:validTermsofAccess" value="true" /><div id="datasetForm:topDatasetBlockFragment"><div class="row">
+                            <div class="col-xs-12">
+                                <div id="datasetVersionBlock" class="row"><div id="title-block" class="col-xs-12 margin-bottom-half">
+                                        <h1 id="title">Leaf, stem and root xylem trait data</h1>
+                                        <div id="title-label-block" class="margin-top-half"><span class="label label-default">Version 4.0</span>
+                                        </div></div>
+                                </div>
+
+                                
+                                <div id="datasetCitationActionSummaryBlock" class="row">
+                                    <div class="col-xs-12 col-sm-12 col-md-8 col-lg-9">
+    <div class="citation-block">
+        <div class="clearfix alert alert-info bg-citation">
+            <div class="citation margin-bottom">
+                <div class="pull-left preview-icon-block"><span class="icon-dataset"></span>
+                </div>
+                <span class="citation-select" onclick="if (event.target) { selectText(event.target); } else{ selectText(this); }">Zhang, Guangqi; Stokes, Alexia, 2022, "Leaf, stem and root xylem trait data", <a href="https://doi.org/10.15454/MU0HXX" target="_blank">https://doi.org/10.15454/MU0HXX</a>, Recherche Data Gouv, V4, UNF:6:lTOKCJe6IcqY3s6TUPpI0g== [fileUNF]
+                </span>
+            </div><div class="pull-left row col-sm-9 padding-none"><div class="col-sm-3 col-md-4 col-lg-3 btn-group margin-bottom citation-download">
+                    <button type="button" class="btn btn-link dropdown-toggle padding-none downloadCitation" data-toggle="dropdown">
+                        Cite Dataset <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a id="datasetForm:endNoteLink" href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:endNoteLink':'datasetForm:endNoteLink'},'');return false">EndNote XML</a>
+                        </li>
+                        <li><a id="datasetForm:risLink" href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:risLink':'datasetForm:risLink'},'');return false">RIS</a>
+                        </li>
+                        <li><a id="datasetForm:bibLink" href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:bibLink':'datasetForm:bibLink'},'_blank');return false">BibTeX</a>
+                        </li>
+                    </ul></div><div class="col-sm-9 col-md-8 col-lg-9 text-muted margin-bottom citation-standards">Learn about <a href="https://dataverse.org/best-practices/data-citation" title="Data Citation - Dataverse.org" target="_blank">Data Citation Standards</a>.</div></div>
+        </div>
+    </div>
+                                        
+                                    </div>
+
+                                    <div class="col-xs-12 col-sm-12 col-md-4 col-lg-3 pull-right margin-bottom"><div id="actionButtonBlock"><div class="btn-group btn-group-justified">
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-primary btn-access-dataset dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        Access Dataset <span class="caret"></span>
+                                                    </button>
+                                                    <ul class="dropdown-menu pull-right text-left" style="padding-left:1em; padding-right:1em;">
+                                                                <li class="dropdown-header">Download Options <span class="glyphicon glyphicon-download-alt"></span></li><li><a id="datasetForm:j_idt270" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:j_idt270&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm&quot;,onco:function(xhr,status,args,data){showPopup();;},fp:&quot;datasetForm:topDatasetBlockFragment&quot;});return false;">
+                                                                            Original Format
+                                                                            ZIP (944.1 KB)</a></li><li><a id="datasetForm:j_idt277" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:j_idt277&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm&quot;,onco:function(xhr,status,args,data){showPopup();;},fp:&quot;datasetForm:topDatasetBlockFragment&quot;});return false;">
+                                                                                Archival Format (.tab)
+                                                                            ZIP (57.6 KB)</a></li>
+                                                        
+                                                    </ul>
+                                                </div></div>
+                                            
+
+                                            
+                                            <div class="btn-group btn-group-justified"><a id="datasetForm:j_idt400" href="#" class="ui-commandlink ui-widget btn btn-default btn-xs btn-contact" onclick="PrimeFaces.ab({s:&quot;datasetForm:j_idt400&quot;,f:&quot;datasetForm&quot;,u:&quot;contactDialog&quot;,onco:function(xhr,status,args,data){PF('contactForm').show();},fp:&quot;datasetForm:topDatasetBlockFragment&quot;});return false;" title="Contact Dataset Owner">
+                                                    Contact Owner
+                                                </a><a id="datasetForm:j_idt402" href="#" class="ui-commandlink ui-widget btn btn-default btn-xs btn-share" onclick="PrimeFaces.ab({s:&quot;datasetForm:j_idt402&quot;,f:&quot;datasetForm&quot;,onco:function(xhr,status,args,data){PF('shareDialog').show();sharrre();;},fp:&quot;datasetForm:topDatasetBlockFragment&quot;});return false;" title="Share Dataset">
+                                                    Share
+                                                </a>
+                                            </div></div>
+                                        
+                                    </div><div style="clear:right;" class="col-xs-12 col-sm-12 col-md-4 col-lg-3 pull-right margin-bottom">
+                                        
+                                        <div id="metrics-block">
+                                            <div id="metrics-heading">
+                                                Make Data Count (MDC) Metrics
+                                                
+                                                    <a tabindex="0" role="button" class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="popover" data-placement="auto top" data-trigger="focus" data-html="true" data-content="Metrics collected using &lt;a href=&quot;https://makedatacount.org/read-our-blog/bringing-the-counter-code-of-practice-for-research-data-and-counter-release-5-1-together/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;/&gt;Make Data Count&lt;/a&gt; standards."></a>
+                                                        <div id="metrics-heading-subtitle">since 2020-07-01</div>
+                                                
+                                            </div>
+                                            <div id="metrics-body"><div class="metrics-count-block">1,406 Views
+                                                    <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto top" data-original-title="Aggregate of views of the dataset landing page, file views, and file downloads."></span></div><div class="metrics-count-block">169 Downloads
+                                                    <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto top" data-original-title="Each file downloaded is counted as 1, and added to the total download count."></span></div><div class="metrics-count-block"><a id="datasetForm:j_idt430" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;datasetForm:j_idt430&quot;,f:&quot;datasetForm&quot;,onco:function(xhr,status,args,data){PF('citationsDialog').show();;},fp:&quot;datasetForm:topDatasetBlockFragment&quot;});return false;">0 Citations</a>
+                                                    <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto top" data-original-title="Click for a list of citation URLs."></span></div>
+                                            </div>
+                                        </div></div>
+
+                                    
+                                    <div id="dataset-colorder-block" class="visible-md-block visible-lg-block col-md-8 col-lg-9"></div><div id="dataset-summary-metadata" class="col-xs-12 col-sm-12 col-md-8 col-lg-9 metadata-container padding-none margin-bottom">
+                                        <table class="metadata">
+                                            <tbody><tr id="dsDescription">
+                                                        <th scope="row">
+                                                            Description
+                                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="A summary describing the purpose, nature, and scope of the Dataset."></span>
+                                                        </th><td>
+                                                                    <div>Trait data for leaves, stems and coarse roots for 90 tree species from tropical, Mediterranean and temperate climates
+                                                                    </div></td></tr><tr id="subject">
+                                                        <th scope="row">
+                                                            Subject
+                                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The area of study relevant to the Dataset."></span>
+                                                        </th><td>Earth and Environmental Sciences</td></tr>
+                                                <tr>
+                                                    <th scope="row">
+                                                        License/Data Use Agreement
+                                                    </th>
+                                                    <td>
+                                                        <p>
+                                                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Logo-licence-ouverte2.svg/25px-Logo-licence-ouverte2.svg.png" title="Etalab Open License 2.0, compatible CC-BY 2.0" style="display:none" onload="this.style.display='inline'" />
+                                                            <a href="https://spdx.org/licenses/etalab-2.0.html" title="Etalab Open License 2.0, compatible CC-BY 2.0" target="_blank">etalab 2.0</a>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table></div>
+                                    
+                                </div>
+                                
+                            </div></div></div><div id="contentTabs"><div id="datasetForm:pageRefreshFragment"><input id="datasetForm:datasetLockedForAnyReasonVariable" type="hidden" name="datasetForm:datasetLockedForAnyReasonVariable" value="false" /><input id="datasetForm:datasetStateChangedVariable" type="hidden" name="datasetForm:datasetStateChangedVariable" value="false" /><script id="datasetForm:j_idt677" type="text/javascript">refreshAllLocksCommand = function() {return PrimeFaces.ab({s:"datasetForm:j_idt677",f:"datasetForm",p:"datasetForm:j_idt677",u:"datasetForm:pageRefreshFragment messagePanel",pa:arguments[0],fp:"datasetForm:pageRefreshFragment"});}</script><script id="datasetForm:j_idt678" type="text/javascript">refreshAllCommand = function() {return PrimeFaces.ab({s:"datasetForm:j_idt678",f:"datasetForm",p:"datasetForm:j_idt678",u:"datasetForm:topDatasetBlockFragment datasetForm:tabView:filesTable messagePanel",pa:arguments[0],fp:"datasetForm:pageRefreshFragment"});}</script><button id="datasetForm:refreshButton" name="datasetForm:refreshButton" class="" onclick="PrimeFaces.ab({s:&quot;datasetForm:refreshButton&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:refreshButton&quot;,u:&quot;datasetForm:topDatasetBlockFragment datasetForm:tabView:filesTable&quot;,fp:&quot;datasetForm:pageRefreshFragment&quot;});return false;" style="display:none" type="submit"><span class="ui-button-text ui-c">ui-button</span></button><script id="datasetForm:refreshButton_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","refreshButton",{id:"datasetForm:refreshButton"});});</script>
+                            <script>
+                                //<![CDATA[
+                                // javascript for refreshing page when locks
+                                $(this).ready(function () {
+                                    refreshIfStillLocked();
+                                });
+                                function refreshIfStillLocked() {
+                                    if ($('input[id$="datasetLockedForAnyReasonVariable"]').val() === 'true') {
+                                        // if dataset is locked, instruct the page to
+                                        // wait and check again:
+                                        waitAndCheckLockAgain();
+                                    } else {
+                                        // if not locked, has it just been unlocked?
+                                        if ($('input[id$="datasetStateChangedVariable"]').val() === 'true') {
+                                            // For whatever unknown PrimeFaces reason
+                                            // the page needs to be refreshed twice, for all
+                                            // the pull down menus to update properly:
+                                            refreshAllCommand();
+                                            // You can't just run 2 refreshAllCommand()s in a row
+                                            // either; because the command has an "update=@all" on it,
+                                            // so I guess if you try to execute the 2nd one right after
+                                            // the first one, this fragment is still going to be loading -
+                                            // so there would not yet be a command to run! (it needs to
+                                            // be rendered, before you can execute it, that is)
+                                            setTimeout(function () {
+                                                // this button doesn't do anything, but it has an update="@all"
+                                                // attribute:
+                                                $('button[id$="refreshButton"]').trigger('click');
+                                                //refreshAllCommand();
+                                            }, 1500);
+                                        }
+                                    }
+                                }
+                                function waitAndCheckLockAgain() {
+                                    setTimeout(function () {
+                                        // refresh the lock in the
+                                        // backing bean; i.e., check, if the ingest has
+                                        // already completed in the background:
+                                        //$('button[id$="refreshButton"]').trigger('click');
+                                        //refreshLockCommand();
+                                        refreshAllLocksCommand();
+                                    }, 10000);
+                                }
+                                //]]>
+                            </script></div><div id="datasetForm:tabView" class="ui-tabs ui-widget ui-widget-content ui-corner-all ui-hidden-container ui-tabs-top" data-widget="content"><ul class="ui-tabs-nav ui-helper-reset ui-widget-header ui-corner-all" role="tablist"><li class="ui-tabs-header ui-state-default ui-tabs-selected ui-state-active ui-corner-top" role="tab" aria-expanded="true" aria-selected="true" data-index="0"><a href="#datasetForm:tabView:dataFilesTab" tabindex="-1">Files</a></li><li class="ui-tabs-header ui-state-default ui-corner-top" role="tab" aria-expanded="false" aria-selected="false" data-index="1"><a href="#datasetForm:tabView:metadataMapTab" tabindex="-1">Metadata</a></li><li class="ui-tabs-header ui-state-default ui-corner-top" role="tab" aria-expanded="false" aria-selected="false" data-index="2"><a href="#datasetForm:tabView:termsTab" tabindex="-1">Terms</a></li><li class="ui-tabs-header ui-state-default ui-corner-top" role="tab" aria-expanded="false" aria-selected="false" data-index="3"><a href="#datasetForm:tabView:versionsTab" tabindex="-1">Versions</a></li></ul><div class="ui-tabs-panels"><div id="datasetForm:tabView:dataFilesTab" class="ui-tabs-panel ui-widget-content ui-corner-bottom" role="tabpanel" aria-hidden="false" data-index="0"><script id="datasetForm:tabView:j_idt1076" type="text/javascript">refreshPaginator = function() {return PrimeFaces.ab({s:"datasetForm:tabView:j_idt1076",f:"datasetForm",p:"datasetForm:tabView:j_idt1076",u:"datasetForm",pa:arguments[0]});}</script><script id="datasetForm:tabView:j_idt1081" type="text/javascript">rebindCommand = function() {return PrimeFaces.ab({s:"datasetForm:tabView:j_idt1081",f:"datasetForm",p:"datasetForm:tabView:j_idt1081",u:"datasetForm:tabView:filesTable",pa:arguments[0]});}</script><div id="datasetForm:tabView:filesTable" class="ui-datatable ui-widget" style="margin-right:1px;"><div class="ui-datatable-header ui-widget-header ui-corner-top"><div id="datasetForm:tabView:filesTable:filesHeaderBlock" class="row">
+                <div class="col-xs-5"><div class="input-group"><label for="datasetForm:tabView:filesTable:searchFiles" id="searchLabel" class="sr-only">Search</label><input id="datasetForm:tabView:filesTable:searchFiles" name="datasetForm:tabView:filesTable:searchFiles" type="text" class="ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all form-control" title="Search" onkeypress="if (event.keyCode == 13) {                                                  submitsearch();                                                  return false;                                              }" aria-labelledby="searchLabel" /><script id="datasetForm:tabView:filesTable:searchFiles_s" type="text/javascript">$(function(){PrimeFaces.cw("InputText","inputSearchTerm",{id:"datasetForm:tabView:filesTable:searchFiles"});});</script><script id="datasetForm:tabView:filesTable:j_idt1092_s" type="text/javascript">$(function(){PrimeFaces.cw("Watermark","widget_datasetForm_tabView_filesTable_j_idt1092",{id:"datasetForm:tabView:filesTable:j_idt1092",value:"Search this dataset...",target:"datasetForm:tabView:filesTable:searchFiles"});});</script><script id="datasetForm:tabView:filesTable:j_idt1093" type="text/javascript">submitsearch = function() {return PrimeFaces.ab({s:"datasetForm:tabView:filesTable:j_idt1093",f:"datasetForm",p:"datasetForm:tabView:filesTable:j_idt1093 @widgetVar(inputSearchTerm)",u:"datasetForm",ps:true,pa:arguments[0]});}</script>
+
+                        <span class="input-group-btn"><a id="datasetForm:tabView:filesTable:j_idt1095" href="#" class="ui-commandlink ui-widget btn btn-default bootstrap-button-tooltip" aria-label="Find" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:j_idt1095&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:j_idt1095 @widgetVar(inputSearchTerm)&quot;,u:&quot;datasetForm&quot;,ps:true});return false;" title="Find">
+                                <span class="glyphicon glyphicon-search no-text"></span></a>
+                        </span></div>
+                </div>
+                <div class="col-xs-7 text-right">
+                </div></div><div style="margin-bottom:10px;" class="row"><div class="col-xs-7 text-left"><div style="font-weight:normal;" class="text-muted small">Filter by</div><div style="margin-right:20px;" class="btn-group">
+                        <button type="button" class="btn btn-link dropdown-toggle" style="padding:0;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            File Type: <span class="">All</span> <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            
+                            <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileAccess=&amp;fileTag=&amp;fileSortField=&amp;fileSortOrder=&amp;tagPresort=true&amp;folderPresort=true" rel="nofollow"><span class="highlightBold">All</span></a></li>
+                            <li role="separator" class="divider"></li>
+                                <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=%22Tabular+Data%22&amp;fileAccess=&amp;fileTag=&amp;fileSortField=&amp;fileSortOrder=&amp;tagPresort=true&amp;folderPresort=true" rel="nofollow"><span class="">Tabular Data (2)</span></a></li>
+                        </ul></div><div style="margin-right:20px;" class="btn-group">
+                        <button type="button" class="btn btn-link dropdown-toggle" style="padding:0;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Access: <span class="">All</span> <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            
+                            <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=&amp;fileTag=&amp;fileSortField=&amp;fileSortOrder=&amp;tagPresort=true&amp;folderPresort=true" rel="nofollow"><span class="highlightBold">All</span></a></li>
+                            <li role="separator" class="divider"></li>
+                                <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=&amp;fileAccess=Public&amp;fileTag=&amp;fileSortField=&amp;fileSortOrder=&amp;tagPresort=true&amp;folderPresort=true" rel="nofollow"><span class="">Public (2)</span></a></li>
+                        </ul></div></div>
+
+                    
+
+                
+                <div class="file-sort col-xs-5 text-right "><div style="font-weight:normal;" class="file-group-by col-xs-7 text-left text-muted small"><div id="datasetForm:tabView:filesTable:fps" class="ui-selectbooleancheckbox ui-chkbox ui-widget" title="Datafiles will be grouped by Folder before being sorted. rendered='true'"><div class="ui-helper-hidden-accessible"><input id="datasetForm:tabView:filesTable:fps_input" name="datasetForm:tabView:filesTable:fps_input" type="checkbox" autocomplete="off" aria-label="Group by Folder" checked="checked" aria-checked="true" onchange="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:fps&quot;,e:&quot;valueChange&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:fps datasetForm:tabView:filesTable:tps&quot;,u:&quot;datasetForm:tabView:filesTable messagePanel&quot;});" /></div><div class="ui-chkbox-box ui-widget ui-corner-all ui-state-default ui-state-active"><span class="ui-chkbox-icon ui-icon ui-icon-check ui-c"></span></div><span class="ui-chkbox-label">Group by Folder</span></div><script id="datasetForm:tabView:filesTable:fps_s" type="text/javascript">$(function(){PrimeFaces.cw("SelectBooleanCheckbox","widget_datasetForm_tabView_filesTable_fps",{id:"datasetForm:tabView:filesTable:fps"});});</script><div id="datasetForm:tabView:filesTable:tps" class="ui-selectbooleancheckbox ui-chkbox ui-widget" title="Datafiles will be grouped by Tag before being sorted."><div class="ui-helper-hidden-accessible"><input id="datasetForm:tabView:filesTable:tps_input" name="datasetForm:tabView:filesTable:tps_input" type="checkbox" autocomplete="off" aria-label="Group by Tag" checked="checked" aria-checked="true" onchange="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:tps&quot;,e:&quot;valueChange&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:fps datasetForm:tabView:filesTable:tps&quot;,u:&quot;datasetForm:tabView:filesTable messagePanel&quot;});" /></div><div class="ui-chkbox-box ui-widget ui-corner-all ui-state-default ui-state-active"><span class="ui-chkbox-icon ui-icon ui-icon-check ui-c"></span></div><span class="ui-chkbox-label">Group by Tag</span></div><script id="datasetForm:tabView:filesTable:tps_s" type="text/javascript">$(function(){PrimeFaces.cw("SelectBooleanCheckbox","widget_datasetForm_tabView_filesTable_tps",{id:"datasetForm:tabView:filesTable:tps"});});</script></div>                
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span class="glyphicon glyphicon-sort"></span> Sort <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu pull-right text-left">
+                            <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=&amp;fileAccess=&amp;tagPresort=true&amp;folderPresort=true" rel="nofollow"><span class="highlightBold">Name (A-Z)</span></a></li>
+                            <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=&amp;fileAccess=&amp;fileSortField=name&amp;fileSortOrder=desc&amp;tagPresort=true&amp;folderPresort=true" rel="nofollow"><span class="">Name (Z-A)</span></a></li>
+                            <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=&amp;fileAccess=&amp;fileSortField=date&amp;tagPresort=true" rel="nofollow"><span class="">Newest</span></a></li>
+                            <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=&amp;fileAccess=&amp;fileSortField=date&amp;fileSortOrder=desc&amp;tagPresort=true" rel="nofollow"><span class="">Oldest</span></a></li>
+                            <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=&amp;fileAccess=&amp;fileSortField=size&amp;tagPresort=true" rel="nofollow"><span class="">Size</span></a></li>
+                            <li><a href="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi%3A10.15454%2FMU0HXX&amp;version=&amp;q=&amp;fileTypeGroupFacet=&amp;fileAccess=&amp;fileSortField=type&amp;tagPresort=true" rel="nofollow"><span class="">Type</span></a></li>
+                        </ul>
+                    </div>
+                </div></div></div><div class="ui-datatable-tablewrapper"><table role="grid" style="min-width:100%;width:auto;"><thead id="datasetForm:tabView:filesTable_head"><tr role="row"><th id="datasetForm:tabView:filesTable:j_idt1291" class="ui-state-default ui-selection-column text-center" role="columnheader" aria-label="Select Files" scope="col"><span class="ui-column-title"></span><div class="ui-chkbox ui-chkbox-all ui-widget"><div id="datasetForm:tabView:filesTable_head_checkbox" role="checkbox" tabindex="0" aria-label="Select All" aria-checked="false" class="ui-chkbox-box ui-widget ui-corner-all ui-state-default"><span class="ui-chkbox-icon ui-icon ui-icon-blank ui-c"></span></div></div></th><th id="datasetForm:tabView:filesTable:j_idt1292" class="ui-state-default col-file-metadata" role="columnheader" aria-label="{0} to {1} of {2} {2, choice, 0#Files|1#File|2#Files}" scope="col"><span class="ui-column-title"><div id="datasetForm:tabView:filesTable:filesHeaderCount"><span class="highlightBold">1 to 2 of 2 Files</span></div></span></th><th id="datasetForm:tabView:filesTable:j_idt1328" class="ui-state-default col-file-action button-block text-right" role="columnheader" aria-label="File Actions" scope="col" style="width:40%;"><span class="ui-column-title">
+                <script type="text/javascript">
+                    function downloadFiles(url, filelist) {
+                        filelist = filelist + ','; //Prevents last file from being dropped on server
+                        var form = $('<form></form>').attr('action', url).attr('method', 'post').attr('enctype', 'text/plain');
+                        form.append($("<input />").attr('type', 'hidden').attr('name', 'fileIds').attr('value', filelist));
+                        //Submit and then remove form
+                        form.appendTo('body').submit().remove();
+                    }
+                </script><div id="datasetForm:tabView:filesTable:downloadButtonBlockTabular" class="btn-group">
+                    <button type="button" class="btn btn-default btn-download dropdown-toggle" data-toggle="dropdown">  
+                        <span class="glyphicon glyphicon-download-alt"></span> Download <span class="caret"></span>
+                    </button><ul id="datasetForm:tabView:filesTable:downloadDropdownOptions" class="dropdown-menu multi-level pull-right text-left">
+                        <li><a id="datasetForm:tabView:filesTable:j_idt1383" href="#" class="ui-commandlink ui-widget" onclick="if (!testFilesSelected()) return false;;PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:j_idt1383&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm&quot;,onco:function(xhr,status,args,data){showPopup();;}});return false;">
+                                Original Format
+                            </a>
+                        </li>
+                        <li><a id="datasetForm:tabView:filesTable:j_idt1386" href="#" class="ui-commandlink ui-widget" onclick="if (!testFilesSelected()) return false;;PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:j_idt1386&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm&quot;,onco:function(xhr,status,args,data){showPopup();;}});return false;">
+                                Archival Format (.tab)
+                            </a>
+                        </li></ul></div></span></th></tr></thead><tbody id="datasetForm:tabView:filesTable_data" class="ui-datatable-data ui-widget-content"><tr data-ri="0" data-rk="inrae://prod-datainra:181802e95d0-a0dfa9f8ac46" class="ui-widget-content ui-datatable-even ui-datatable-selectable" role="row" aria-selected="false"><td role="gridcell" class="ui-selection-column text-center"><div class="ui-chkbox ui-widget"><div id="datasetForm:tabView:filesTable_inrae://prod-datainra:181802e95d0-a0dfa9f8ac46_checkbox" role="checkbox" tabindex="0" aria-label="Select Gungqi_Zhang_BMC_ Xylem_Stem_Root_Leaf_Trait data.tab" aria-checked="false" class="ui-chkbox-box ui-widget ui-corner-all ui-state-default"><span class="ui-chkbox-icon ui-icon ui-icon-blank ui-c"></span></div></div></td><td role="gridcell" class="col-file-metadata"><div id="datasetForm:tabView:filesTable:0:fileInfoInclude-filesTable" class="ui-outputpanel ui-widget media">
+        <div class="media-left col-file-thumb" style="padding-top:4px;">
+            <div class="media-object thumbnail-block text-center"><span class="icon-tabular file-thumbnail-icon text-muted"></span>
+            </div>
+        </div>
+        <div class="media-body col-file-metadata">
+            <div class="fileNameOriginal">
+                    
+                    <a href="/file.xhtml?persistentId=doi:10.57745/WFQ9LA&amp;version=4.0">
+                        Gungqi_Zhang_BMC_ Xylem_Stem_Root_Leaf_Trait data.tab
+                    </a>
+            </div>
+            
+            <div class="text-muted small"><span id="datasetForm:tabView:filesTable:0:fileType">Tabular Data</span><span id="datasetForm:tabView:filesTable:0:fileSize"> - 28.8 KB</span>
+                <div class="dateCreatePublish-block"><span id="datasetForm:tabView:filesTable:0:fileCreatePublishDate">Published Jul 19, 2022</span>
+                </div><div class="downloads-block"><span id="datasetForm:tabView:filesTable:0:fileDownloadCount" class="visible-xs-block visible-sm-block visible-md-inline visible-lg-inline">112 Downloads</span></div><div class="unf-block"><span id="datasetForm:tabView:filesTable:0:fileNumVars">9 Variables, </span><span id="datasetForm:tabView:filesTable:0:fileNumObs">360 Observations </span><span id="datasetForm:tabView:filesTable:0:fileUNF" data-toggle="tooltip" title="Click to copy&lt;br/&gt;UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==" data-clipboard-action="copy" data-clipboard-text="UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==" data-placement="top" style="margin-right:3px;" class="checksum-truncate checksum-tooltip" data-html="true">UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==</span><span data-toggle="tooltip" title="Click to copy&lt;br/&gt;UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==" data-clipboard-action="copy" data-clipboard-text="UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==" data-placement="top" class="glyphicon glyphicon-copy btn-copy checksum-tooltip" data-html="true"></span></div>
+            </div>
+        </div></div></td><td role="gridcell" style="width:40%;" class="col-file-action button-block text-right"><div role="group" class="btn-group" aria-label="File Actions"><div class="btn-group">
+                        <a class="btn-preview btn btn-link bootstrap-button-tooltip" title="View Data" href="/file.xhtml?persistentId=doi:10.57745/WFQ9LA&amp;version=4.0&amp;toolType=PREVIEW">
+                            <span style="margin-top: 10px;" class="glyphicon glyphicon-eye-open"></span><span class="sr-only">Preview "Gungqi_Zhang_BMC_ Xylem_Stem_Root_Leaf_Trait data.tab"</span>
+                        </a>
+                    <a type="button" style="padding:6px 8px;" class="btn-access-file btn btn-link bootstrap-button-tooltip dropdown-toggle" title="Access File" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                        <span style="margin-top: 10px;" class="glyphicon glyphicon-download-alt"></span><span class="sr-only">Access File</span><span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu pull-right text-left">
+    
+    
+    <li class="dropdown-header">File Access <span class="glyphicon glyphicon-file"></span></li>
+    <li><span class="dropdown-item-text">
+            <span class="glyphicon glyphicon-globe text-success"></span><span class="text-success"> Public</span>
+        </span></li>
+        
+        <li class="dropdown-header">Download Options <span class="glyphicon glyphicon-download-alt"></span></li>
+            
+            <li><a id="datasetForm:tabView:filesTable:0:j_idt1440" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:0:j_idt1440&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:0:j_idt1440&quot;});return false;">MS Excel Spreadsheet (Original File Format)</a>
+            </li>
+            <li><a id="datasetForm:tabView:filesTable:0:j_idt1447" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:0:j_idt1447&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:0:j_idt1447&quot;});return false;">
+                    Tab-Delimited
+                </a>
+            </li>
+                <li><a id="datasetForm:tabView:filesTable:0:j_idt1454" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:0:j_idt1454&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:0:j_idt1454&quot;});return false;">
+                        RData
+                    </a>
+                </li>
+    
+    
+    
+    <li class="dropdown-header">Download Metadata <span class="glyphicon glyphicon-download-alt"></span></li>
+        <li><a id="datasetForm:tabView:filesTable:0:j_idt1462" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:0:j_idt1462&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:0:j_idt1462&quot;});return false;">
+                Variable Metadata
+            </a>
+        </li><li class="dropdown-submenu pull-left">
+            <a tabindex="0">Data File Citation</a>
+        <ul class="dropdown-menu">
+            <li><a href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:tabView:filesTable:0:j_idt1469':'datasetForm:tabView:filesTable:0:j_idt1469'},'');return false" class="btn-download">EndNote XML</a>
+            </li>
+            <li><a href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:tabView:filesTable:0:j_idt1472':'datasetForm:tabView:filesTable:0:j_idt1472'},'');return false" class="btn-download">RIS</a>
+            </li>
+            <li><a href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:tabView:filesTable:0:j_idt1475':'datasetForm:tabView:filesTable:0:j_idt1475'},'');return false" class="btn-download">BibTeX</a>
+            </li>
+        </ul></li>
+    
+    <li role="presentation" class="clearfix"></li>
+        
+        <li class="dropdown-header">Explore Options <span class="glyphicon glyphicon-equalizer"></span></li>
+            <li><a id="datasetForm:tabView:filesTable:0:j_idt1500:0:j_idt1502" href="#" class="ui-commandlink ui-widget btn-explore " onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:0:j_idt1500:0:j_idt1502&quot;,f:&quot;datasetForm&quot;});return false;">
+                    View Data
+                </a>
+            </li>
+            <li><a id="datasetForm:tabView:filesTable:0:j_idt1500:1:j_idt1502" href="#" class="ui-commandlink ui-widget btn-explore " onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:0:j_idt1500:1:j_idt1502&quot;,f:&quot;datasetForm&quot;});return false;">
+                    Data Explorer
+                </a>
+            </li>
+                        
+                    </ul></div></div></td></tr><tr data-ri="1" data-rk="inrae://prod-datainra:17f474b88d9-d09b69066a23" class="ui-widget-content ui-datatable-odd ui-datatable-selectable" role="row" aria-selected="false"><td role="gridcell" class="ui-selection-column text-center"><div class="ui-chkbox ui-widget"><div id="datasetForm:tabView:filesTable_inrae://prod-datainra:17f474b88d9-d09b69066a23_checkbox" role="checkbox" tabindex="0" aria-label="Select Xylem_Stem_Root_Leaf_Trait data-1.tab" aria-checked="false" class="ui-chkbox-box ui-widget ui-corner-all ui-state-default"><span class="ui-chkbox-icon ui-icon ui-icon-blank ui-c"></span></div></div></td><td role="gridcell" class="col-file-metadata"><div id="datasetForm:tabView:filesTable:1:fileInfoInclude-filesTable" class="ui-outputpanel ui-widget media">
+        <div class="media-left col-file-thumb" style="padding-top:4px;">
+            <div class="media-object thumbnail-block text-center"><span class="icon-tabular file-thumbnail-icon text-muted"></span>
+            </div>
+        </div>
+        <div class="media-body col-file-metadata">
+            <div class="fileNameOriginal">
+                    
+                    <a href="/file.xhtml?persistentId=doi:10.15454/MU0HXX/DOH1PX&amp;version=4.0">
+                        Xylem_Stem_Root_Leaf_Trait data-1.tab
+                    </a>
+            </div>
+            
+            <div class="text-muted small"><span id="datasetForm:tabView:filesTable:1:fileType">Tabular Data</span><span id="datasetForm:tabView:filesTable:1:fileSize"> - 28.8 KB</span>
+                <div class="dateCreatePublish-block"><span id="datasetForm:tabView:filesTable:1:fileCreatePublishDate">Published Mar 1, 2022</span>
+                </div><div class="downloads-block"><span id="datasetForm:tabView:filesTable:1:fileDownloadCount" class="visible-xs-block visible-sm-block visible-md-inline visible-lg-inline">86 Downloads</span></div><div class="unf-block"><span id="datasetForm:tabView:filesTable:1:fileNumVars">9 Variables, </span><span id="datasetForm:tabView:filesTable:1:fileNumObs">360 Observations </span><span id="datasetForm:tabView:filesTable:1:fileUNF" data-toggle="tooltip" title="Click to copy&lt;br/&gt;UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==" data-clipboard-action="copy" data-clipboard-text="UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==" data-placement="top" style="margin-right:3px;" class="checksum-truncate checksum-tooltip" data-html="true">UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==</span><span data-toggle="tooltip" title="Click to copy&lt;br/&gt;UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==" data-clipboard-action="copy" data-clipboard-text="UNF:6:Cx9ZNIHpP9QArCNCOVZ5VA==" data-placement="top" class="glyphicon glyphicon-copy btn-copy checksum-tooltip" data-html="true"></span></div>
+            </div>
+        </div></div></td><td role="gridcell" style="width:40%;" class="col-file-action button-block text-right"><div role="group" class="btn-group" aria-label="File Actions"><div class="btn-group">
+                        <a class="btn-preview btn btn-link bootstrap-button-tooltip" title="View Data" href="/file.xhtml?persistentId=doi:10.15454/MU0HXX/DOH1PX&amp;version=4.0&amp;toolType=PREVIEW">
+                            <span style="margin-top: 10px;" class="glyphicon glyphicon-eye-open"></span><span class="sr-only">Preview "Xylem_Stem_Root_Leaf_Trait data-1.tab"</span>
+                        </a>
+                    <a type="button" style="padding:6px 8px;" class="btn-access-file btn btn-link bootstrap-button-tooltip dropdown-toggle" title="Access File" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                        <span style="margin-top: 10px;" class="glyphicon glyphicon-download-alt"></span><span class="sr-only">Access File</span><span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu pull-right text-left">
+    
+    
+    <li class="dropdown-header">File Access <span class="glyphicon glyphicon-file"></span></li>
+    <li><span class="dropdown-item-text">
+            <span class="glyphicon glyphicon-globe text-success"></span><span class="text-success"> Public</span>
+        </span></li>
+        
+        <li class="dropdown-header">Download Options <span class="glyphicon glyphicon-download-alt"></span></li>
+            
+            <li><a id="datasetForm:tabView:filesTable:1:j_idt1440" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:1:j_idt1440&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:1:j_idt1440&quot;});return false;">MS Excel Spreadsheet (Original File Format)</a>
+            </li>
+            <li><a id="datasetForm:tabView:filesTable:1:j_idt1447" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:1:j_idt1447&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:1:j_idt1447&quot;});return false;">
+                    Tab-Delimited
+                </a>
+            </li>
+                <li><a id="datasetForm:tabView:filesTable:1:j_idt1454" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:1:j_idt1454&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:1:j_idt1454&quot;});return false;">
+                        RData
+                    </a>
+                </li>
+    
+    
+    
+    <li class="dropdown-header">Download Metadata <span class="glyphicon glyphicon-download-alt"></span></li>
+        <li><a id="datasetForm:tabView:filesTable:1:j_idt1462" href="#" class="ui-commandlink ui-widget btn-download" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:1:j_idt1462&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:tabView:filesTable:1:j_idt1462&quot;});return false;">
+                Variable Metadata
+            </a>
+        </li><li class="dropdown-submenu pull-left">
+            <a tabindex="0">Data File Citation</a>
+        <ul class="dropdown-menu">
+            <li><a href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:tabView:filesTable:1:j_idt1469':'datasetForm:tabView:filesTable:1:j_idt1469'},'');return false" class="btn-download">EndNote XML</a>
+            </li>
+            <li><a href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:tabView:filesTable:1:j_idt1472':'datasetForm:tabView:filesTable:1:j_idt1472'},'');return false" class="btn-download">RIS</a>
+            </li>
+            <li><a href="#" onclick="mojarra.cljs(document.getElementById('datasetForm'),{'datasetForm:tabView:filesTable:1:j_idt1475':'datasetForm:tabView:filesTable:1:j_idt1475'},'');return false" class="btn-download">BibTeX</a>
+            </li>
+        </ul></li>
+    
+    <li role="presentation" class="clearfix"></li>
+        
+        <li class="dropdown-header">Explore Options <span class="glyphicon glyphicon-equalizer"></span></li>
+            <li><a id="datasetForm:tabView:filesTable:1:j_idt1500:0:j_idt1502" href="#" class="ui-commandlink ui-widget btn-explore " onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:1:j_idt1500:0:j_idt1502&quot;,f:&quot;datasetForm&quot;});return false;">
+                    View Data
+                </a>
+            </li>
+            <li><a id="datasetForm:tabView:filesTable:1:j_idt1500:1:j_idt1502" href="#" class="ui-commandlink ui-widget btn-explore " onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:filesTable:1:j_idt1500:1:j_idt1502&quot;,f:&quot;datasetForm&quot;});return false;">
+                    Data Explorer
+                </a>
+            </li>
+                        
+                    </ul></div></div></td></tr></tbody></table></div><input id="datasetForm:tabView:filesTable_selection" name="datasetForm:tabView:filesTable_selection" type="hidden" autocomplete="off" aria-hidden="true" value="" /></div><script id="datasetForm:tabView:filesTable_s" type="text/javascript">$(function(){PrimeFaces.cw("DataTable","filesTable",{id:"datasetForm:tabView:filesTable",selectionMode:"checkbox",rowSelectMode:"checkbox",groupColumnIndexes:[],disableContextMenuIfEmpty:false,behaviors:{rowUnselect:function(ext,event) {PrimeFaces.ab({s:"datasetForm:tabView:filesTable",e:"rowUnselect",f:"datasetForm",p:"datasetForm:tabView:filesTable",u:"datasetForm:validateFilesOutcome datasetForm:tabView:filesTable",onco:function(xhr,status,args,data){rebindCommand();}},ext);},rowUnselectCheckbox:function(ext,event) {PrimeFaces.ab({s:"datasetForm:tabView:filesTable",e:"rowUnselectCheckbox",f:"datasetForm",p:"datasetForm:tabView:filesTable",u:"datasetForm:validateFilesOutcome datasetForm:tabView:filesTable",onco:function(xhr,status,args,data){rebindCommand();}},ext);},rowDblselect:function(ext,event) {PrimeFaces.ab({s:"datasetForm:tabView:filesTable",e:"rowDblselect",f:"datasetForm",p:"datasetForm:tabView:filesTable",u:"datasetForm:validateFilesOutcome datasetForm:tabView:filesTable",onco:function(xhr,status,args,data){rebindCommand();}},ext);},page:function(ext,event) {PrimeFaces.ab({s:"datasetForm:tabView:filesTable",e:"page",f:"datasetForm",p:"datasetForm:tabView:filesTable",u:"datasetForm:tabView:filesTable",onco:function(xhr,status,args,data){refreshPaginator(),rebindCommand();}},ext);},rowSelect:function(ext,event) {PrimeFaces.ab({s:"datasetForm:tabView:filesTable",e:"rowSelect",f:"datasetForm",p:"datasetForm:tabView:filesTable",u:"datasetForm:validateFilesOutcome datasetForm:tabView:filesTable",onco:function(xhr,status,args,data){rebindCommand();}},ext);},toggleSelect:function(ext,event) {PrimeFaces.ab({s:"datasetForm:tabView:filesTable",e:"toggleSelect",f:"datasetForm",p:"datasetForm:tabView:filesTable",u:"datasetForm:validateFilesOutcome datasetForm:tabView:filesTable",onco:function(xhr,status,args,data){rebindCommand();}},ext);},rowSelectCheckbox:function(ext,event) {PrimeFaces.ab({s:"datasetForm:tabView:filesTable",e:"rowSelectCheckbox",f:"datasetForm",p:"datasetForm:tabView:filesTable",u:"datasetForm:validateFilesOutcome datasetForm:tabView:filesTable",onco:function(xhr,status,args,data){rebindCommand();}},ext);}}});});</script></div><div id="datasetForm:tabView:metadataMapTab" class="ui-tabs-panel ui-widget-content ui-corner-bottom ui-helper-hidden" role="tabpanel" aria-hidden="true" data-index="1"><div class="button-block tab-header margin-bottom text-right"><div class="btn-group">
+                                        <button class="btn btn-default btn-export dropdown-toggle" type="button" data-toggle="dropdown">
+                                            <span class="glyphicon glyphicon-export"></span> Export Metadata <span class="caret"></span>
+                                        </button>
+                                        <ul class="dropdown-menu pull-right text-left">
+                                                <li><a href="https://entrepot.recherche.data.gouv.fr/api/datasets/export;jsessionid=dbbe171dffd032de4f63d7fa63a5?exporter=OAI_ORE&amp;persistentId=doi%3A10.15454/MU0HXX" target="_blank">OAI_ORE</a>
+                                                </li>
+                                                <li><a href="https://entrepot.recherche.data.gouv.fr/api/datasets/export;jsessionid=dbbe171dffd032de4f63d7fa63a5?exporter=Datacite&amp;persistentId=doi%3A10.15454/MU0HXX" target="_blank">DataCite</a>
+                                                </li>
+                                                <li><a href="https://entrepot.recherche.data.gouv.fr/api/datasets/export;jsessionid=dbbe171dffd032de4f63d7fa63a5?exporter=oai_datacite&amp;persistentId=doi%3A10.15454/MU0HXX" target="_blank">OpenAIRE</a>
+                                                </li>
+                                                <li><a href="https://entrepot.recherche.data.gouv.fr/api/datasets/export;jsessionid=dbbe171dffd032de4f63d7fa63a5?exporter=schema.org&amp;persistentId=doi%3A10.15454/MU0HXX" target="_blank">Schema.org JSON-LD</a>
+                                                </li>
+                                                <li><a href="https://entrepot.recherche.data.gouv.fr/api/datasets/export;jsessionid=dbbe171dffd032de4f63d7fa63a5?exporter=ddi&amp;persistentId=doi%3A10.15454/MU0HXX" target="_blank">DDI</a>
+                                                </li>
+                                                <li><a href="https://entrepot.recherche.data.gouv.fr/api/datasets/export;jsessionid=dbbe171dffd032de4f63d7fa63a5?exporter=dcterms&amp;persistentId=doi%3A10.15454/MU0HXX" target="_blank">Dublin Core</a>
+                                                </li>
+                                                <li><a href="https://entrepot.recherche.data.gouv.fr/api/datasets/export;jsessionid=dbbe171dffd032de4f63d7fa63a5?exporter=html&amp;persistentId=doi%3A10.15454/MU0HXX" target="_blank">DDI HTML Codebook</a>
+                                                </li>
+                                                <li><a href="https://entrepot.recherche.data.gouv.fr/api/datasets/export;jsessionid=dbbe171dffd032de4f63d7fa63a5?exporter=dataverse_json&amp;persistentId=doi%3A10.15454/MU0HXX" target="_blank">JSON</a>
+                                                </li>
+                                        </ul></div></div><div id="datasetForm:tabView:j_idt1593">
+           <script src="https://entrepot.recherche.data.gouv.fr/assets/cvoc/anr_projects-d1a42d02.js?version=6.0"></script>
+           <script src="https://entrepot.recherche.data.gouv.fr/assets/cvoc/ontoportal-3a8e20b5.js?version=6.0"></script></div><div class="panel-group">
+        <p>
+        </p>
+            <div class="panel panel-default">
+                <div data-toggle="collapse" data-target="#panelCollapse0" class="panel-heading text-info">
+                    Common Metadata  <span class="glyphicon glyphicon-chevron-up"></span>
+                </div>
+                <div id="panelCollapse0" class="collapse in">
+                    <div class="panel-body metadata-container">
+                        <table class="metadata">
+                            <tbody>
+                                    <tr id="metadata_persistentId">
+                                        <th scope="row">
+                                            Persistent Identifier
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The Dataset's unique persistent identifier, either a DOI or Handle"></span>
+                                        </th>
+                                        <td>doi:10.15454/MU0HXX</td>
+                                    </tr><tr id="metadata_publicationDate">
+                                        <th scope="row">
+                                            Publication Date
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The publication date of a Dataset."></span>
+                                        </th>
+                                        <td>2022-03-01</td></tr>
+                                    <tr id="metadata_title">
+                                        <th scope="row">
+                                            Title
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The main title of the Dataset."></span>
+                                        </th><td>Leaf, stem and root xylem trait data</td>
+                                    </tr>
+                                    <tr id="metadata_datasetContact">
+                                        <th scope="row">
+                                            Point of Contact
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The entity, e.g. a person or organization, that users of the Dataset can contact with questions."></span>
+                                        </th><td>
+                                                    <p class="help-block">Use email button above to contact.
+                                                    </p>Stokes, Alexia (INRAE) </td>
+                                    </tr>
+                                    <tr id="metadata_author">
+                                        <th scope="row">
+                                            Author
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The entity, e.g. a person or organization, that created the Dataset."></span>
+                                        </th><td>Zhang, Guangqi (University of Montpellier)
+                                                        <br />Stokes, Alexia (INRAE)</td>
+                                    </tr>
+                                    <tr id="metadata_dsDescription">
+                                        <th scope="row">
+                                            Description
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="A summary describing the purpose, nature, and scope of the Dataset."></span>
+                                        </th><td>Trait data for leaves, stems and coarse roots for 90 tree species from tropical, Mediterranean and temperate climates</td>
+                                    </tr>
+                                    <tr id="metadata_subject">
+                                        <th scope="row">
+                                            Subject
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The area of study relevant to the Dataset."></span>
+                                        </th><td>Earth and Environmental Sciences</td>
+                                    </tr>
+                                    <tr id="metadata_kindOfData">
+                                        <th scope="row">
+                                            Data Type
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The type of data included in the files (e.g. survey data, clinical data, or machine-readable text)."></span>
+                                        </th><td>Dataset</td>
+                                    </tr>
+                                    <tr id="metadata_depositor">
+                                        <th scope="row">
+                                            Depositor
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The entity, such as a person or organization, that deposited the Dataset in the repository."></span>
+                                        </th><td>Stokes, Alexia</td>
+                                    </tr>
+                                    <tr id="metadata_dateOfDeposit">
+                                        <th scope="row">
+                                            Deposit Date
+                                            <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="The date when the Dataset was deposited into the repository."></span>
+                                        </th><td>2022-01-28</td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div></div>
+ <script>
+    //<![CDATA[
+    $(document).ready(function() {
+      //The select2 widget used in external vocab scripts has trouble determining the width of an input field if it is initially hidden
+      //Starting with the metadatablocks displayed and collapsing them here is a work-around to fix that.
+      if(true) {
+        for(let i=1;i< 1;i++) {
+          $('#panelCollapse'+i).collapse('hide');
+        }
+      }
+    });
+    //]]>
+    </script></div><div id="datasetForm:tabView:termsTab" class="ui-tabs-panel ui-widget-content ui-corner-bottom ui-helper-hidden" role="tabpanel" aria-hidden="true" data-index="2">
+    <div class="panel-group">
+       <div class="panel panel-default">
+           <div data-toggle="collapse" data-target="#panelCollapseTOU" class="panel-heading text-info">
+               Dataset Terms  <span class="glyphicon glyphicon-chevron-up"></span>
+           </div>
+           <div id="panelCollapseTOU" class="collapse in"><div id="datasetForm:tabView:touFragment">
+                   <div class="panel-body">
+                       <div class="form-group">
+                           <label for="datasetForm:tabView:metadata_Terms" class="col-sm-3 control-label">
+                               License/Data Use Agreement
+                           </label>
+                           <div class="col-sm-9">
+                                   <p class="help-block">Our <a href="https://dataverse.org/best-practices/dataverse-community-norms" title="Dataverse Community Norms - Dataverse.org" target="_blank">Community Norms</a> as well as good scientific practices expect that proper credit is given via citation. Please use the data citation shown on the dataset page.
+                                   </p>
+                                   <p>
+                                       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Logo-licence-ouverte2.svg/25px-Logo-licence-ouverte2.svg.png" title="Etalab Open License 2.0, compatible CC-BY 2.0" style="display:none" onload="this.style.display='inline'" />
+                                       <a href="https://spdx.org/licenses/etalab-2.0.html" title="Etalab Open License 2.0, compatible CC-BY 2.0" target="_blank">etalab 2.0</a>
+                                   </p>
+                           </div>
+                       </div>
+                        
+                    </div></div>
+            </div>
+        </div> 
+    </div></div><div id="datasetForm:tabView:versionsTab" class="ui-tabs-panel ui-widget-content ui-corner-bottom ui-helper-hidden" role="tabpanel" aria-hidden="true" data-index="3">
+
+   <script>
+       //<![CDATA[
+       // Version tab: Retrieve data after page load
+        $(document).ready(function () {
+            preload_message = "(Loading versions...)";
+            $('#datasetForm\\:tabView\\:versionsTable_data tr.ui-datatable-empty-message td').text(preload_message);
+            postLoadVersionTabList();
+       });
+       //]]>
+   </script><script id="datasetForm:tabView:j_idt1947" type="text/javascript">postLoadVersionTabList = function() {return PrimeFaces.ab({s:"datasetForm:tabView:j_idt1947",f:"datasetForm",p:"datasetForm:tabView:j_idt1947",u:"datasetForm:tabView:versionsTable",pa:arguments[0]});}</script>
+    <div class="text-right margin-bottom">
+            <button type="button" class="btn btn-default" onclick="testCheckBoxes();">
+                <span class="glyphicon glyphicon-transfer"></span> View Differences
+            </button><button id="datasetForm:tabView:compareVersions" name="datasetForm:tabView:compareVersions" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" onclick="PrimeFaces.ab({s:&quot;datasetForm:tabView:compareVersions&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm&quot;,onco:function(xhr,status,args,data){PF('detailsBlocks').show();post_differences();;}});return false;" style="display:none" type="submit"><span class="ui-button-text ui-c">Direct</span></button><script id="datasetForm:tabView:compareVersions_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_tabView_compareVersions",{id:"datasetForm:tabView:compareVersions"});});</script>
+    </div><div id="datasetForm:tabView:versionsTable" class="ui-datatable ui-widget"><div class="ui-datatable-tablewrapper"><table role="grid"><thead id="datasetForm:tabView:versionsTable_head"><tr role="row"><th id="datasetForm:tabView:versionsTable:j_idt1952" class="ui-state-default ui-selection-column col-select-width text-center" role="columnheader" scope="col"><span class="ui-column-title"></span><div class="ui-chkbox ui-chkbox-all ui-widget"><div id="datasetForm:tabView:versionsTable_head_checkbox" role="checkbox" tabindex="0" aria-label="Select All" aria-checked="false" class="ui-chkbox-box ui-widget ui-corner-all ui-state-default"><span class="ui-chkbox-icon ui-icon ui-icon-blank ui-c"></span></div></div></th><th id="datasetForm:tabView:versionsTable:j_idt1953" class="ui-state-default col-sm-1 text-center" role="columnheader" aria-label="Dataset Version" scope="col"><span class="ui-column-title">Dataset Version</span></th><th id="datasetForm:tabView:versionsTable:j_idt1965" class="ui-state-default" role="columnheader" aria-label="Summary" scope="col"><span class="ui-column-title">Summary</span></th><th id="datasetForm:tabView:versionsTable:j_idt2007" class="ui-state-default col-sm-2" role="columnheader" aria-label="Contributors" scope="col"><span class="ui-column-title">Contributors</span></th><th id="datasetForm:tabView:versionsTable:j_idt2012" class="ui-state-default col-sm-2" role="columnheader" aria-label="Published on" scope="col"><span class="ui-column-title">Published on</span></th></tr></thead><tbody id="datasetForm:tabView:versionsTable_data" class="ui-datatable-data ui-widget-content"><tr class="ui-widget-content ui-datatable-empty-message"><td colspan="5">No records found.</td></tr></tbody></table></div><input id="datasetForm:tabView:versionsTable_selection" name="datasetForm:tabView:versionsTable_selection" type="hidden" autocomplete="off" aria-hidden="true" value="" /></div><script id="datasetForm:tabView:versionsTable_s" type="text/javascript">$(function(){PrimeFaces.cw("DataTable","versionsTable",{id:"datasetForm:tabView:versionsTable",selectionMode:"checkbox",groupColumnIndexes:[],disableContextMenuIfEmpty:false});});</script></div></div><input id="datasetForm:tabView_activeIndex" name="datasetForm:tabView_activeIndex" type="hidden" autocomplete="off" aria-hidden="true" value="0" /></div><script id="datasetForm:tabView_s" type="text/javascript">$(function(){PrimeFaces.cw("TabView","content",{id:"datasetForm:tabView",effectDuration:"normal",scrollable:false,behaviors:{tabChange:function(ext,event) {PrimeFaces.ab({s:"datasetForm:tabView",e:"tabChange",f:"datasetForm",p:"datasetForm:tabView",u:"datasetForm:tabView"},ext);}}});});</script></div><div id="datasetForm:j_idt2030" class="ui-blockui-content ui-widget ui-widget-content ui-corner-all ui-helper-hidden ui-shadow"></div><script id="datasetForm:j_idt2030_s" type="text/javascript">$(function(){PrimeFaces.cw("BlockUI","blockDatasetForm",{id:"datasetForm:j_idt2030",block:"datasetForm"});});</script><div id="datasetForm:fileAlreadyDeletedPrevious" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:fileAlreadyDeletedPrevious_title" class="ui-dialog-title">Edit File</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:fileAlreadyDeletedPrevious_content">
+        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> This file has already been deleted (or replaced) in the current version. It may not be edited.</p>
+        <div class="button-block">
+            <button class="btn btn-default" onclick="PF('fileAlreadyDeletedPrevious').hide();" type="button">
+                Close
+            </button>
+        </div></div></div><script id="datasetForm:fileAlreadyDeletedPrevious_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","fileAlreadyDeletedPrevious",{id:"datasetForm:fileAlreadyDeletedPrevious",modal:true});});</script><div id="datasetForm:accessPopup" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:accessPopup_title" class="ui-dialog-title">Restrict Access</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:accessPopup_content"><span id="datasetForm:j_idt2032"></span><script type="text/javascript">$(function(){PrimeFaces.focus(null, 'datasetForm:accessPopup');});</script>
+        <p class="help-block"><span class="text-muted">Restricting limits access to published files. People who want to use the restricted files can request access by default.  </span><span style="font-weight:bold">If you disable request access, you must add information about access to the Terms of Access field.</span>
+            <p></p><span class="text-muted">Learn about restricting files and dataset access in the <a href="https://guides.dataverse.org/en/6.0/user/dataset-management.html#restricted-files-terms-of-access" title="Dataverse User Guide" target="_blank">User Guide</a>.</span>
+        </p><div id="datasetForm:j_idt2041"><input id="datasetForm:termsofAccessHidden" type="hidden" name="datasetForm:termsofAccessHidden" /><input id="datasetForm:fileAccessRequestHidden" type="hidden" name="datasetForm:fileAccessRequestHidden" value="false" /></div>
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label for="datasetForm:requestAccess2" class="col-sm-3 control-label">
+                    Request Access
+                    <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="If checked, users can request access to the restricted files in this dataset."></span>
+                </label>
+                <div class="col-sm-9"><div id="datasetForm:requestAccess2" class="ui-selectbooleancheckbox ui-chkbox ui-widget"><div class="ui-helper-hidden-accessible"><input id="datasetForm:requestAccess2_input" name="datasetForm:requestAccess2_input" type="checkbox" autocomplete="off" aria-label="Enable access request" aria-checked="false" onchange="PrimeFaces.ab({s:&quot;datasetForm:requestAccess2&quot;,e:&quot;change&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:requestAccess2&quot;,u:&quot;datasetForm:restrictFileButton&quot;});" /></div><div class="ui-chkbox-box ui-widget ui-corner-all ui-state-default"><span class="ui-chkbox-icon ui-icon ui-icon-blank ui-c"></span></div><span class="ui-chkbox-label">Enable access request</span></div><script id="datasetForm:requestAccess2_s" type="text/javascript">$(function(){PrimeFaces.cw("SelectBooleanCheckbox","inputfar",{id:"datasetForm:requestAccess2"});});</script>
+                </div>
+            </div><div id="datasetForm:popupWarning"><div aria-live="polite" class="ui-message ui-message-error ui-widget ui-corner-all">
+                           <span class="ui-message-error-detail">You must enable request access or add terms of access to restrict file access.</span></div></div>
+            <div class="form-group">
+                <label for="termsAccessInput" class="col-sm-3 control-label">
+                    Terms of Access for Restricted Files
+                    <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="Information on how and if users can access restricted files in this Dataset"></span>
+                </label>
+                <div class="col-sm-9"><textarea id="datasetForm:termsAccessInput" name="datasetForm:termsAccessInput" class="ui-inputfield ui-inputtextarea ui-widget ui-state-default ui-corner-all form-control" cols="20" rows="5" maxlength="2147483647" aria-label="Terms of Access for Restricted Files" onkeyup="PrimeFaces.ab({s:&quot;datasetForm:termsAccessInput&quot;,e:&quot;keyup&quot;,f:&quot;datasetForm&quot;,p:&quot;datasetForm:termsAccessInput&quot;,u:&quot;datasetForm:restrictFileButton&quot;});"></textarea><script id="datasetForm:termsAccessInput_s" type="text/javascript">$(function(){PrimeFaces.cw("InputTextarea","inputtoa",{id:"datasetForm:termsAccessInput",autoResize:false,behaviors:{}});});</script> 
+                </div>
+            </div>
+        </div>
+
+        <div class="button-block"><a id="datasetForm:restrictFileButton" href="#" class="ui-commandlink ui-widget btn btn-default" onclick="testTOA();;PrimeFaces.ab({s:&quot;datasetForm:restrictFileButton&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm:popupWarning&quot;});return false;">Save Changes</a>
+            <button class="btn btn-link" onclick="PF('accessPopup').hide();PF('blockDatasetForm').hide();" type="button">
+                Cancel
+            </button> 
+
+        </div></div></div><script id="datasetForm:accessPopup_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","accessPopup",{id:"datasetForm:accessPopup",modal:true,width:"700px",height:"350px"});});</script><div id="datasetForm:fileEmbargoPopup" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:fileEmbargoPopup_title" class="ui-dialog-title">Edit Embargo</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:fileEmbargoPopup_content"><span id="datasetForm:j_idt2049"></span><script type="text/javascript">$(function(){PrimeFaces.focus('datasetForm:fileEmbargoDate');});</script><p class="text-danger embargo"><span class="glyphicon glyphicon-exclamation-sign"></span>The selected file or files have already been published. Contact an administrator to change the embargo date or reason of the file or files.</p><span id="datasetForm:embargoInputs">
+            <div class="embargo">
+            </div>
+            <div class="embargo">
+            </div></span>
+        <div class="button-block"><button id="datasetForm:fileEmbargoPopupCancelButton" name="datasetForm:fileEmbargoPopupCancelButton" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-link" onclick="PrimeFaces.bcn(this,event,[function(event){PF('fileEmbargoPopup').hide();                     PF('blockDatasetForm').hide();},function(event){PrimeFaces.ab({s:&quot;datasetForm:fileEmbargoPopupCancelButton&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm:embargoInputs&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Cancel</span></button><script id="datasetForm:fileEmbargoPopupCancelButton_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_fileEmbargoPopupCancelButton",{id:"datasetForm:fileEmbargoPopupCancelButton"});});</script>
+        </div></div></div><script id="datasetForm:fileEmbargoPopup_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","fileEmbargoPopup",{id:"datasetForm:fileEmbargoPopup",resizable:false,modal:true});});</script><div id="datasetForm:deleteFileConfirm" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:deleteFileConfirm_title" class="ui-dialog-title">Delete Files</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:deleteFileConfirm_content">
+        <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> The file will be deleted after you click on the Delete button.</p>
+            <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> Files will not be removed from previously published versions of the dataset.</p>
+        <div class="button-block"><button id="datasetForm:j_idt2080" name="datasetForm:j_idt2080" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('deleteFileConfirmation').hide()},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2080&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Delete</span></button><script id="datasetForm:j_idt2080_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2080",{id:"datasetForm:j_idt2080"});});</script>
+            <button class="btn btn-link" onclick="PF('deleteFileConfirmation').hide()" type="button">
+                Cancel
+            </button>
+        </div></div></div><script id="datasetForm:deleteFileConfirm_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","deleteFileConfirmation",{id:"datasetForm:deleteFileConfirm",modal:true});});</script><div id="datasetForm:configureToolPopup" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:configureToolPopup_title" class="ui-dialog-title"></span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:configureToolPopup_content">
+
+        <p class="help-block"><span class="text-left"> <br/></span>
+        </p>
+        
+        <div class="button-block"><button id="datasetForm:j_idt2085" name="datasetForm:j_idt2085" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('configureToolPopup').hide();},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2085&quot;,f:&quot;datasetForm&quot;,u:&quot;messagePanel&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Continue</span></button><script id="datasetForm:j_idt2085_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2085",{id:"datasetForm:j_idt2085"});});</script>
+            <button class="btn btn-link" onclick="PF('configureToolPopup').hide();PF('blockDatasetForm').hide();" type="button">
+                Cancel
+            </button>
+        </div></div></div><script id="datasetForm:configureToolPopup_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","configureToolPopup",{id:"datasetForm:configureToolPopup",modal:true});});</script><div id="datasetForm:selectFiles" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:selectFiles_title" class="ui-dialog-title">Select File(s)</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:selectFiles_content">
+        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> Please select one or more files.</p>
+        <div class="button-block">
+            <button class="btn btn-default" onclick="PF('selectFiles').hide();" type="button">
+                Close
+            </button>
+        </div></div></div><script id="datasetForm:selectFiles_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","selectFiles",{id:"datasetForm:selectFiles",modal:true});});</script><script id="datasetForm:j_idt2088" type="text/javascript">restrictFileCommand = function() {return PrimeFaces.ab({s:"datasetForm:j_idt2088",f:"datasetForm",u:"messagePanel",pa:arguments[0]});}</script>
+        <script>
+        //<![CDATA[
+            function testTOA() {
+                var termsofAccessHidden, fileAccessRequestHidden;
+                    try{
+                        termsofAccessHidden  = document.getElementById("datasetForm:termsofAccessHidden").value;
+                        fileAccessRequestHidden  =   document.getElementById("datasetForm:fileAccessRequestHidden").value;                                                    
+                    } catch (error){
+                        termsofAccessHidden  = document.getElementById("fileForm:termsofAccessHidden").value;
+                        fileAccessRequestHidden  =   document.getElementById("fileForm:fileAccessRequestHidden").value;
+                    }
+                        if (fileAccessRequestHidden === 'false' && termsofAccessHidden === '') {
+                           //Not compliant show error keep popup open...
+                        } else {
+                            PF('accessPopup').hide();
+                            restrictFileCommand();
+                        }
+                    }                    
+        //]]>
+    </script><div id="datasetForm:shareDialog" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:shareDialog_title" class="ui-dialog-title">Share Dataset</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:shareDialog_content">
+                        <p class="help-block">Share this dataset on your favorite social media networks.</p>
+                        <div id="sharrre-widget" data-url="https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.15454/MU0HXX" data-text="View this dataset."></div>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('shareDialog').hide()" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:shareDialog_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","shareDialog",{id:"datasetForm:shareDialog",modal:true});});</script><div id="datasetForm:citationsDialog" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:citationsDialog_title" class="ui-dialog-title">Dataset Citations</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:citationsDialog_content">
+                        <p class="help-block">Citations for this dataset are retrieved from Crossref via DataCite using Make Data Count standards. For more information about dataset metrics, please refer to the <a href="https://guides.dataverse.org/en/6.0/user/dataset-management.html#dataset-metrics-and-make-data-count" title="Dataset Metrics and Make Data Count - Dataverse User Guide" target="_blank">User Guide</a>.
+                        </p>
+                        <div id="citations-list-block"><div>
+                                Sorry, no citations were found.
+                            </div>
+                        </div>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('citationsDialog').hide()" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:citationsDialog_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","citationsDialog",{id:"datasetForm:citationsDialog",modal:true});});</script><div id="datasetForm:downloadInvalid" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:downloadInvalid_title" class="ui-dialog-title">Restricted Files Selected</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:downloadInvalid_content">
+                        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> The selected file(s) may not be downloaded because you have not been granted access.</p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('downloadInvalid').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:downloadInvalid_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","downloadInvalid",{id:"datasetForm:downloadInvalid",modal:true});});</script><div id="datasetForm:downloadTooLarge" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:downloadTooLarge_title" class="ui-dialog-title">Download Options</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:downloadTooLarge_content">
+                        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span>  The files selected are too large to download as a ZIP.</p>
+  
+                        <p class="help-block">You can select individual files that are below the 50.0 GB download limit from the files table, or use the <a href="https://guides.dataverse.org/en/6.0/api/dataaccess.html" title="Data Access API" target="_blank">Data Access API</a> for programmatic access to the files.
+                        </p></div></div><script id="datasetForm:downloadTooLarge_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","downloadTooLarge",{id:"datasetForm:downloadTooLarge",modal:true});});</script><div id="datasetForm:selectFilesForDownload" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:selectFilesForDownload_title" class="ui-dialog-title">Select File(s)</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:selectFilesForDownload_content">
+                        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> Please select a file or files to be downloaded.</p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('selectFilesForDownload').hide();PF('blockDatasetForm').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:selectFilesForDownload_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","selectFilesForDownload",{id:"datasetForm:selectFilesForDownload",modal:true});});</script><div id="datasetForm:downloadMixed" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:downloadMixed_title" class="ui-dialog-title">Restricted Files Selected</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:downloadMixed_content">
+                        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> The restricted file(s) selected may not be downloaded because you have not been granted access.</p>
+                        <table>
+                        </table>
+                        <div class="button-block">
+                            <p class="help-block">Click Continue to download the files you have access to download.</p><button id="datasetForm:j_idt2119" name="datasetForm:j_idt2119" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('downloadMixed').hide()},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2119&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Continue</span></button><script id="datasetForm:j_idt2119_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2119",{id:"datasetForm:j_idt2119"});});</script>
+                            <button class="btn btn-link" onclick="PF('downloadMixed').hide();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:downloadMixed_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","downloadMixed",{id:"datasetForm:downloadMixed",modal:true});});</script><div id="datasetForm:deleteConfirmation" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:deleteConfirmation_title" class="ui-dialog-title">Delete Dataset</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:deleteConfirmation_content">
+                        <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> Are you sure you want to delete this dataset and all of its files? You cannot undelete this dataset.</p>
+                        <div class="button-block"><button id="datasetForm:j_idt2123" name="datasetForm:j_idt2123" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('deleteConfirmation').hide()},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2123&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Continue</span></button><script id="datasetForm:j_idt2123_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2123",{id:"datasetForm:j_idt2123"});});</script>
+                            <button class="btn btn-link" onclick="PF('deleteConfirmation').hide();PF('blockDatasetForm').hide();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:deleteConfirmation_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","deleteConfirmation",{id:"datasetForm:deleteConfirmation",modal:true});});</script><div id="datasetForm:deleteVersionConfirmation" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:deleteVersionConfirmation_title" class="ui-dialog-title">Delete Draft Version</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:deleteVersionConfirmation_content">
+                        <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> Are you sure you want to delete this draft version? Files will be reverted to the most recently published version. You cannot undelete this draft.</p>
+                        <div class="button-block"><button id="datasetForm:j_idt2126" name="datasetForm:j_idt2126" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('deleteVersionConfirmation').hide()},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2126&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Continue</span></button><script id="datasetForm:j_idt2126_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2126",{id:"datasetForm:j_idt2126"});});</script>
+                            <button class="btn btn-link" onclick="PF('deleteVersionConfirmation').hide();PF('blockDatasetForm').hide();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:deleteVersionConfirmation_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","deleteVersionConfirmation",{id:"datasetForm:deleteVersionConfirmation",modal:true});});</script><div id="datasetForm:privateUrlId" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:privateUrlId_title" class="ui-dialog-title">Unpublished Dataset Private URL</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:privateUrlId_content"><div id="datasetForm:privateUrlPanelCannotCreate">
+                            <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> Private URL can only be used with unpublished versions of datasets.</p>
+                            <div class="button-block">
+                                <button class="btn btn-link" onclick="PF('privateUrlConfirmation').hide();PF('blockDatasetForm').hide();" type="button">
+                                    Cancel
+                                </button>
+                            </div></div></div></div><script id="datasetForm:privateUrlId_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","privateUrlConfirmation",{id:"datasetForm:privateUrlId",modal:true});});</script><div id="datasetForm:disablePrivateUrlConfirmation" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:disablePrivateUrlConfirmation_title" class="ui-dialog-title">Unpublished Dataset Private URL</span></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:disablePrivateUrlConfirmation_content">
+                        <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> Are you sure you want to disable the Private URL? If you have shared the Private URL with others they will no longer be able to use it to access your unpublished dataset.</p>
+                        <div class="button-block"><button id="datasetForm:j_idt2150" name="datasetForm:j_idt2150" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('disablePrivateUrlConfirmation').hide();},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2150&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm:privateUrlPanel messagePanel&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Yes, Disable Private URL</span></button><script id="datasetForm:j_idt2150_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2150",{id:"datasetForm:j_idt2150"});});</script>
+                            <button class="btn btn-link" onclick="PF('disablePrivateUrlConfirmation').hide();PF('privateUrlConfirmation').show();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:disablePrivateUrlConfirmation_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","disablePrivateUrlConfirmation",{id:"datasetForm:disablePrivateUrlConfirmation",modal:true});});</script><div id="datasetForm:deleteSelectedFileConfirmation" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:deleteSelectedFileConfirmation_title" class="ui-dialog-title">Delete Files</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:deleteSelectedFileConfirmation_content">
+                        <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> The file(s) will be deleted after you click on the Delete button.</p>
+                            <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> Files will not be removed from previously published versions of the dataset.</p>
+                        <div class="button-block"><button id="datasetForm:j_idt2156" name="datasetForm:j_idt2156" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('deleteSelectedFileConfirmation').hide()},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2156&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Delete</span></button><script id="datasetForm:j_idt2156_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2156",{id:"datasetForm:j_idt2156"});});</script>
+                            <button class="btn btn-link" onclick="PF('deleteSelectedFileConfirmation').hide();PF('blockDatasetForm').hide();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:deleteSelectedFileConfirmation_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","deleteSelectedFileConfirmation",{id:"datasetForm:deleteSelectedFileConfirmation",modal:true});});</script><div id="datasetForm:computeInvalid" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:computeInvalid_title" class="ui-dialog-title">Compute</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:computeInvalid_content">
+                        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> This dataset contains restricted files you may not compute on because you have not been granted access.</p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('computeInvalid').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:computeInvalid_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","computeInvalid",{id:"datasetForm:computeInvalid",modal:true});});</script><div id="datasetForm:j_idt2159"><div id="datasetForm:j_idt2160" class="ui-outputpanel ui-widget"></div></div><div id="datasetForm:deaccessionConfirmation" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:deaccessionConfirmation_title" class="ui-dialog-title">Deaccession Dataset</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:deaccessionConfirmation_content">
+                        <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> Are you sure you want to deaccession? The selected version(s) will no longer be viewable by the public.</p>
+                        <div class="button-block"><input type="submit" name="datasetForm:j_idt2187" value="Yes" class="btn btn-default" onclick="PF('deaccessionConfirmation').hide();                                     PF('deaccessionBlock').hide()" />
+                            <button class="btn btn-link" onclick="PF('deaccessionConfirmation').hide();" type="button">
+                                No
+                            </button>
+                        </div></div></div><script id="datasetForm:deaccessionConfirmation_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","deaccessionConfirmation",{id:"datasetForm:deaccessionConfirmation",modal:true});});</script><div id="datasetForm:deaccessionAllConfirmation" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:deaccessionAllConfirmation_title" class="ui-dialog-title">Deaccession Dataset</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:deaccessionAllConfirmation_content">
+                        <p class="text-warning"><span class="glyphicon glyphicon-warning-sign"></span> Are you sure you want to deaccession this dataset? It will no longer be viewable by the public.</p>
+                        <div class="button-block"><input type="submit" name="datasetForm:j_idt2190" value="Yes" class="btn btn-default" onclick="PF('deaccessionAllConfirmation').hide();PF('deaccessionBlock').hide();PF('blockDatasetForm').hide();" />
+                            <button class="btn btn-link" onclick="PF('deaccessionAllConfirmation').hide();PF('blockDatasetForm').hide();" type="button">
+                                No
+                            </button>
+                        </div></div></div><script id="datasetForm:deaccessionAllConfirmation_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","deaccessionAllConfirmation",{id:"datasetForm:deaccessionAllConfirmation",modal:true});});</script><div id="datasetForm:compareTwo" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:compareTwo_title" class="ui-dialog-title">Version Differences Details</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:compareTwo_content">
+                        <p class="help-block"><span class="glyphicon glyphicon-exclamation-sign text-danger"></span> <span class="text-danger">Please select two versions to view the differences.</span></p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('compareTwo').hide();PF('blockDatasetForm').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:compareTwo_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","compareTwo",{id:"datasetForm:compareTwo",modal:true});});</script><div id="datasetForm:detailsBlocks" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container largePopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:detailsBlocks_title" class="ui-dialog-title">Version Differences Details</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:detailsBlocks_content">
+                        <div id="version-title" class="margin-bottom-half"></div>
+                        <div id="version-details-block" class=" clearfix margin-bottom-half">
+                            <div class="pull-left">
+                                 
+                            </div>
+                            <div class="pull-left">
+                                Version: <br />
+                                Last Updated: 
+                            </div>
+                            <div class="pull-left">
+                                Version: <br />
+                                Last Updated: 
+                            </div>
+                        </div>
+                        <div class="button-block margin-bottom">
+                            <button class="btn btn-default" onclick="PF('detailsBlocks').hide();PF('blockDatasetForm').hide();" type="button">
+                                Done
+                            </button>
+                        </div></div></div><script id="datasetForm:detailsBlocks_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","detailsBlocks",{id:"datasetForm:detailsBlocks",modal:true});});</script><div id="datasetForm:selectFilesForRequestAccess" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:selectFilesForRequestAccess_title" class="ui-dialog-title">Select File(s)</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:selectFilesForRequestAccess_content">
+                        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> Please select a file or files for access request.</p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('selectFilesForRequestAccess').hide();PF('blockDatasetForm').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:selectFilesForRequestAccess_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","selectFilesForRequestAccess",{id:"datasetForm:selectFilesForRequestAccess",modal:true});});</script><div id="datasetForm:selectEmbargoedFilesForRequestAccess" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:selectEmbargoedFilesForRequestAccess_title" class="ui-dialog-title">Select File(s)</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:selectEmbargoedFilesForRequestAccess_content">
+                        <p class="text-danger"><span class="glyphicon glyphicon-exclamation-sign"></span> Embargoed files cannot be accessed. Please select an unembargoed file or files for your access request.</p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('selectEmbargoedFilesForRequestAccess').hide();PF('blockDatasetForm').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:selectEmbargoedFilesForRequestAccess_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","selectEmbargoedFilesForRequestAccess",{id:"datasetForm:selectEmbargoedFilesForRequestAccess",modal:true});});</script><div id="datasetForm:fileTagsPopup" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:fileTagsPopup_title" class="ui-dialog-title">Edit Tags</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:fileTagsPopup_content"><span id="datasetForm:j_idt2273"></span><script type="text/javascript">$(function(){PrimeFaces.focus('datasetForm:fileTagsMenuDS');});</script>
+                        <p class="help-block">Select existing file tags or create new tags to describe your files. Each file can have more than one tag.</p>
+                        <div class="button-block"><button id="datasetForm:fileTagsPopupSaveButton" name="datasetForm:fileTagsPopupSaveButton" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.ab({s:&quot;datasetForm:fileTagsPopupSaveButton&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm:tabView:filesTable datasetForm&quot;,onco:function(xhr,status,args,data){PF('fileTagsPopup').hide();}});return false;" type="submit"><span class="ui-button-text ui-c">Save Changes</span></button><script id="datasetForm:fileTagsPopupSaveButton_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_fileTagsPopupSaveButton",{id:"datasetForm:fileTagsPopupSaveButton"});});</script><button id="datasetForm:fileTagsPopupCancelButton" name="datasetForm:fileTagsPopupCancelButton" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-link" onclick="PrimeFaces.bcn(this,event,[function(event){PF('fileTagsPopup').hide();                                     PF('blockDatasetForm').hide();},function(event){PrimeFaces.ab({s:&quot;datasetForm:fileTagsPopupCancelButton&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Cancel</span></button><script id="datasetForm:fileTagsPopupCancelButton_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_fileTagsPopupCancelButton",{id:"datasetForm:fileTagsPopupCancelButton"});});</script>
+                        </div></div></div><script id="datasetForm:fileTagsPopup_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","fileTagsPopup",{id:"datasetForm:fileTagsPopup",modal:true});});</script><div id="datasetForm:accessSignUpLogIn" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:accessSignUpLogIn_title" class="ui-dialog-title">Request Access</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:accessSignUpLogIn_content">
+                        <p class="help-block">
+                            <span class="glyphicon glyphicon-warning-sign text-danger"></span> 
+                            <span class="text-danger">You need to <a href="/dataverseuser.xhtml?editMode=CREATE&redirectPage=%2Fdataset.xhtml%3FpersistentId%3Ddoi%3A10.15454%2FMU0HXX" target="_self" title="Sign Up for a Dataverse Account">Sign Up</a> or <a href="/loginpage.xhtml?redirectPage=%2Fdataset.xhtml%3FpersistentId%3Ddoi%3A10.15454%2FMU0HXX" target="_self" title="Log into your Dataverse Account">Log In</a> to request access.</span>
+                        </p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('accessSignUpLogIn_popup').hide();                                     PF('blockDatasetForm').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:accessSignUpLogIn_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","accessSignUpLogIn_popup",{id:"datasetForm:accessSignUpLogIn",modal:true});});</script><div id="datasetForm:downloadPopup" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container largePopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:downloadPopup_title" class="ui-dialog-title">Dataset Terms</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:downloadPopup_content"><span id="datasetForm:j_idt2306"></span><script type="text/javascript">$(function(){PrimeFaces.focus(null, 'datasetForm:guestbookUIFragment');});</script>
+        <p class="help-block">
+            This dataset is made available under the following terms. Please confirm and/or complete the information needed below in order to continue.
+        </p><div id="datasetForm:guestbookMessages">
+            <div class="container messagePanel">
+            </div></div>
+        
+        <div class="form-horizontal terms">
+        
+        <div class="form-group"><label for="datasetForm:fdLicense" class="col-sm-3 control-label">
+                License/Data Use Agreement </label>
+            <div class="col-sm-9">
+                <p class="help-block">Our <a href="https://dataverse.org/best-practices/dataverse-community-norms" title="Dataverse Community Norms - Dataverse.org" target="_blank">Community Norms</a> as well as good scientific practices expect that proper credit is given via citation. Please use the data citation shown on the dataset page.
+                </p>
+                <p>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Logo-licence-ouverte2.svg/25px-Logo-licence-ouverte2.svg.png" title="Etalab Open License 2.0, compatible CC-BY 2.0" style="display: none" onload="this.style.display='inline'" />
+                    <a href="https://spdx.org/licenses/etalab-2.0.html" title="Etalab Open License 2.0, compatible CC-BY 2.0" target="_blank">etalab 2.0
+                    </a>
+                </p>
+            </div>
+        </div>
+        </div>
+        <div class="button-block"><button id="datasetForm:j_idt2408" name="datasetForm:j_idt2408" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.ab({s:&quot;datasetForm:j_idt2408&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm:guestbookUIFragment&quot;,pa:[{name:&quot;DO_GB_VALIDATION_downloadDataset&quot;,value:&quot;true&quot;}]});return false;" type="submit"><span class="ui-button-text ui-c">Accept</span></button><script id="datasetForm:j_idt2408_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2408",{id:"datasetForm:j_idt2408"});});</script><button name="datasetForm:j_idt2416" value="" onclick="PF('downloadPopup').hide();PF('blockDatasetForm').hide();" type="button" class="btn btn-link">
+                Cancel
+            </button>
+        </div></div></div><script id="datasetForm:downloadPopup_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","downloadPopup",{id:"datasetForm:downloadPopup",modal:true});});</script><div id="datasetForm:previewGuestbook" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container largePopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:previewGuestbook_title" class="ui-dialog-title">Preview Guestbook</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:previewGuestbook_content">
+    
+        <div class="form-horizontal">
+            <p class="help-block">
+                Upon downloading files the guestbook asks for the following information.
+            </p>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">
+                    Guestbook Name
+                </label>
+                <div class="col-sm-8">
+                    <p class="form-control-static">
+                        
+                    </p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">
+                    Collected Data
+                    <span class="glyphicon glyphicon-question-sign tooltip-icon" data-toggle="tooltip" data-placement="auto right" data-original-title="User data collected by the guestbook."></span>
+                </label>
+                <div class="col-sm-8">
+                    <p class="form-control-static">Account Information
+                        <ul>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="button-block">
+            <button class="btn btn-default" onclick="PF('viewGuestbook').hide()" type="button">
+                Close
+            </button>
+        </div></div></div><script id="datasetForm:previewGuestbook_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","viewGuestbook",{id:"datasetForm:previewGuestbook",modal:true});});</script><div id="datasetForm:downloadPackagePopup" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container smallPopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:downloadPackagePopup_title" class="ui-dialog-title">Package File Download</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:downloadPackagePopup_content"><div id="datasetForm:packagePopupDownloadInfo">
+        <div class="col-sm-12">
+            <p class="help-block no-margin-top">Use the Download URL in a Wget command or a download manager to download this package file. Download via web browser is not recommended. <a href="https://guides.dataverse.org/en/6.0/user/find-use-data.html#downloading-a-dataverse-package-via-url" title="User Guide - Downloading a Dataverse Package via URL" target="_blank">User Guide - Downloading a Dataverse Package via URL</a>
+            </p>
+        </div>
+        <div class="col-sm-12 margin-bottom">
+        </div>
+        <div class="col-sm-12">
+            <label>Download URL</label> 
+            <p><code>https://entrepot.recherche.data.gouv.fr/api/access/datafile/</code></p>
+        </div>
+        <div class="col-sm-12 button-block margin-top"><button id="datasetForm:downloadPackagePopupCancelButton" name="datasetForm:downloadPackagePopupCancelButton" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('downloadPackagePopup').hide();},function(event){PrimeFaces.ab({s:&quot;datasetForm:downloadPackagePopupCancelButton&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm:downloadPackagePopup&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Close</span></button><script id="datasetForm:downloadPackagePopupCancelButton_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_downloadPackagePopupCancelButton",{id:"datasetForm:downloadPackagePopupCancelButton"});});</script>
+        </div></div></div></div><script id="datasetForm:downloadPackagePopup_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","downloadPackagePopup",{id:"datasetForm:downloadPackagePopup",modal:true});});</script><div id="datasetForm:requestAccessPopup" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container largePopUp"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:requestAccessPopup_title" class="ui-dialog-title">Request Access</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:requestAccessPopup_content">
+        <p class="help-block">
+            Please confirm and/or complete the information needed below in order to request access to files in this dataset.
+        </p>
+        <div class="form-horizontal">
+        </div>
+        <div class="button-block"><button id="datasetForm:j_idt2523" name="datasetForm:j_idt2523" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.ab({s:&quot;datasetForm:j_idt2523&quot;,f:&quot;datasetForm&quot;,u:&quot;@([id$=requestAccessConsolidated]) @([id$=requestPanel]) @([id$=messagePanel]) @([id$=filesTable])&quot;,onco:function(xhr,status,args,data){PF('requestAccessPopup').hide();;}});return false;" type="submit"><span class="ui-button-text ui-c">Accept</span></button><script id="datasetForm:j_idt2523_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2523",{id:"datasetForm:j_idt2523"});});</script>
+            <button class="btn btn-link" onclick="PF('requestAccessPopup').hide();PF('blockDatasetForm').hide();" type="button">
+                Cancel
+            </button>
+        </div></div></div><script id="datasetForm:requestAccessPopup_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","requestAccessPopup",{id:"datasetForm:requestAccessPopup",modal:true});});</script><script id="datasetForm:j_idt2541" type="text/javascript">linkDatasetCommand = function() {return PrimeFaces.ab({s:"datasetForm:j_idt2541",f:"datasetForm",u:"messagePanel @([id$=Messages])",onco:function(xhr,status,args,data){PF('linkDatasetForm').hide();;},pa:arguments[0]});}</script><div id="datasetForm:computeBatchListPopup" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:computeBatchListPopup_title" class="ui-dialog-title">Compute Batch</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:computeBatchListPopup_content">
+                        <div class="text-right">
+                                <span class="glyphicon glyphicon-remove"></span>Clear Batch<button id="datasetForm:j_idt2543" name="datasetForm:j_idt2543" class=" btn btn-default" onclick="PrimeFaces.ab({s:&quot;datasetForm:j_idt2543&quot;,f:&quot;datasetForm&quot;,u:&quot;datasetForm messagePanel&quot;});return false;" type="submit"><span class="ui-button-text ui-c">ui-button</span></button><script id="datasetForm:j_idt2543_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2543",{id:"datasetForm:j_idt2543"});});</script>
+                        </div><table id="datasetForm:computeBatch" class="table table-striped">
+<thead>
+<tr>
+<th scope="col">Dataset</th>
+<th scope="col">Persistent Identifier</th>
+<th scope="col">Change Compute Batch</th>
+</tr>
+</thead>
+<tbody>
+<tr><td></td><td></td><td></td></tr></tbody>
+</table>
+
+                        <div class="button-block"><a href="https://entrepot.recherche.data.gouv.fr/;jsessionid=dbbe171dffd032de4f63d7fa63a5" onclick="PF('computeBatchListPopup').hide()" target="_blank" class="btn btn-default">Compute Batch</a>
+                            <button class="btn btn-link" onclick="PF('computeBatchListPopup').hide();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:computeBatchListPopup_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","computeBatchListPopup",{id:"datasetForm:computeBatchListPopup",modal:true});});</script><div id="datasetForm:inreview" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:inreview_title" class="ui-dialog-title">Submit for Review</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:inreview_content">
+                        <p class="text-warning">
+                            <span class="glyphicon glyphicon-warning-sign"></span> You will not be able to make changes to this dataset while it is in review.
+                        </p>
+                        <div class="button-block"><button id="datasetForm:j_idt2564" name="datasetForm:j_idt2564" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('inreview').hide();                                                      PF('blockDatasetForm').hide();},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2564&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Submit</span></button><script id="datasetForm:j_idt2564_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2564",{id:"datasetForm:j_idt2564"});});</script>
+                            <button class="btn btn-link" onclick="PF('inreview').hide();PF('blockDatasetForm').hide();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:inreview_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","inreview",{id:"datasetForm:inreview",modal:true});});</script><div id="datasetForm:publishDataset" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:publishDataset_title" class="ui-dialog-title">Publish Dataset</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:publishDataset_content"><span id="datasetForm:j_idt2582"></span><script type="text/javascript">$(function(){PrimeFaces.focus('datasetForm:options');});</script>
+                            <p class="text-warning">
+                                <span class="glyphicon glyphicon-warning-sign"></span> Are you sure you want to republish this dataset?
+                            </p>
+                                <p class="help-block">
+                                    Select if this is a minor or major version update.
+                                </p><table id="datasetForm:options" role="presentation" class="ui-selectoneradio ui-widget"><tr><td><div class="ui-radiobutton ui-widget"><div class="ui-helper-hidden-accessible"><input id="datasetForm:options:0" name="datasetForm:options" type="radio" value="1" checked="checked" /></div><div class="ui-radiobutton-box ui-widget ui-corner-all ui-state-default ui-state-active"><span class="ui-radiobutton-icon ui-icon ui-icon-bullet ui-c"></span></div></div><label for="datasetForm:options:0">Minor Release (4.1)</label></td><td><div class="ui-radiobutton ui-widget"><div class="ui-helper-hidden-accessible"><input id="datasetForm:options:1" name="datasetForm:options" type="radio" value="2" /></div><div class="ui-radiobutton-box ui-widget ui-corner-all ui-state-default"><span class="ui-radiobutton-icon ui-icon ui-icon-blank ui-c"></span></div></div><label for="datasetForm:options:1">Major Release (5.0)</label></td></tr></table><script id="datasetForm:options_s" type="text/javascript">$(function(){PrimeFaces.cw("SelectOneRadio","widget_datasetForm_options",{id:"datasetForm:options",unselectable:false});});</script>
+                            <p>
+                            </p>
+                        <div class="button-block"><button id="datasetForm:j_idt2600" name="datasetForm:j_idt2600" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('publishDataset').hide();                                                      PF('blockDatasetForm').hide();},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2600&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Continue</span></button><script id="datasetForm:j_idt2600_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2600",{id:"datasetForm:j_idt2600"});});</script>
+                            <button class="btn btn-link" onclick="PF('publishDataset').hide();                                     PF('blockDatasetForm').hide();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:publishDataset_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","publishDataset",{id:"datasetForm:publishDataset",modal:true,width:"70%"});});</script><div id="datasetForm:mayNotRelease" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:mayNotRelease_title" class="ui-dialog-title">Publish Dataset</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:mayNotRelease_content">
+                        <p class="text-danger">
+                            <span class="glyphicon glyphicon-exclamation-sign"></span>This dataset cannot be published until 
+                                    <a href="/dataverse.xhtml?alias=amap" title="AMAP">AMAP
+                                    </a>  is published by its administrator.
+                        </p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('mayNotRelease').hide();                                     PF('blockDatasetForm').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:mayNotRelease_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","mayNotRelease",{id:"datasetForm:mayNotRelease",modal:true});});</script><div id="datasetForm:maynotPublishParent" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:maynotPublishParent_title" class="ui-dialog-title">Publish Dataset</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:maynotPublishParent_content">
+                        <p class="text-danger">
+                            <span class="glyphicon glyphicon-exclamation-sign"></span>This dataset cannot be published until 
+                                    <a href="/dataverse/amap" title="AMAP">AMAP
+                                    </a> and 
+                                    <a href="/dataverse/inrae" title="Data INRAE">Data INRAE
+                                    </a>  are published.
+                        </p>
+                        <div class="button-block">
+                            <button class="btn btn-default" onclick="PF('maynotPublishParent').hide();                                     PF('blockDatasetForm').hide();" type="button">
+                                Close
+                            </button>
+                        </div></div></div><script id="datasetForm:maynotPublishParent_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","maynotPublishParent",{id:"datasetForm:maynotPublishParent",modal:true});});</script><div id="datasetForm:sendBackToContributor" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="datasetForm:sendBackToContributor_title" class="ui-dialog-title">Return to Author</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="datasetForm:sendBackToContributor_content">
+                        <p class="text-warning">
+                            <span class="glyphicon glyphicon-warning-sign"></span> Return this dataset to contributor for modification.
+                        </p>
+                        
+                        <div class="button-block"><button id="datasetForm:j_idt2621" name="datasetForm:j_idt2621" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.bcn(this,event,[function(event){PF('sendBackToContributor').hide()},function(event){PrimeFaces.ab({s:&quot;datasetForm:j_idt2621&quot;,f:&quot;datasetForm&quot;});return false;}]);" type="submit"><span class="ui-button-text ui-c">Continue</span></button><script id="datasetForm:j_idt2621_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_datasetForm_j_idt2621",{id:"datasetForm:j_idt2621"});});</script>
+                            <button class="btn btn-link" onclick="PF('sendBackToContributor').hide();                                     PF('blockDatasetForm').hide();" type="button">
+                                Cancel
+                            </button>
+                        </div></div></div><script id="datasetForm:sendBackToContributor_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","sendBackToContributor",{id:"datasetForm:sendBackToContributor",modal:true});});</script><script id="datasetForm:j_idt2623" type="text/javascript">returnToAuthorCommand = function() {return PrimeFaces.ab({s:"datasetForm:j_idt2623",f:"datasetForm",pa:arguments[0]});}</script><script id="datasetForm:j_idt2624" type="text/javascript">linkEditTerms = function() {return PrimeFaces.ab({s:"datasetForm:j_idt2624",f:"datasetForm",u:"datasetForm datasetForm messagePanel",pa:arguments[0]});}</script><script id="datasetForm:j_idt2625" type="text/javascript">editMedatdataCommand = function() {return PrimeFaces.ab({s:"datasetForm:j_idt2625",f:"datasetForm",u:"datasetForm datasetForm messagePanel",pa:arguments[0]});}</script><script id="datasetForm:j_idt2626" type="text/javascript">datasetSaveCommand = function() {return PrimeFaces.ab({s:"datasetForm:j_idt2626",f:"datasetForm",u:"datasetForm messagePanel",pa:arguments[0]});}</script><input type="hidden" name="jakarta.faces.ViewState" id="j_id1:jakarta.faces.ViewState:2" value="8689594048275503268:7251290951464798042" autocomplete="off" />
+</form>
+                <script>
+                    //<![CDATA[
+                    $(document).ready(function () {
+                        popoverHTML('Allowed HTML Tags', '&lt;a&gt;, &lt;b&gt;, &lt;blockquote&gt;, &lt;br&gt;, &lt;code&gt;, &lt;del&gt;, &lt;dd&gt;, &lt;dl&gt;, &lt;dt&gt;, &lt;em&gt;, &lt;hr&gt;, &lt;h1&gt;-&lt;h3&gt;, &lt;i&gt;, &lt;img&gt;, &lt;kbd&gt;, &lt;li&gt;, &lt;ol&gt;, &lt;p&gt;, &lt;pre&gt;, &lt;s&gt;, &lt;sup&gt;, &lt;sub&gt;, &lt;strong&gt;, &lt;strike&gt;, &lt;u&gt;, &lt;ul&gt;');
+                        summaryDescTruncation();
+                    });
+                    function summaryDescTruncation() {
+                        // truncate summary description, contentTruncate function in dv_rebind_bootstrap_ui.js
+                        // add summary desc row id to pass as selector param
+                        var descId = 'dsDescription td > div';
+                        // add metadata dynamic label text, tooltip text from bundle as param
+                        var truncMoreBtn = 'Read full Description [+]';
+                        var truncMoreTip = 'Click to read the full Description.';
+                        var truncLessBtn = 'Collapse Description [-]';
+                        var truncLessTip = 'Click to collapse the Description.';
+
+                        // pass bundle text variabls as params to function
+                        contentTruncate(descId, truncMoreBtn, truncMoreTip, truncLessBtn, truncLessTip);
+                    }
+                    function openDialog() {
+                        PF('details').show();
+                    }
+                    function openCompareTwo() {
+                        PF('compareTwo').show();
+                    }
+                    function editTerms(){  
+                        linkEditTerms();
+                    }
+                    function editMetadata(){                         
+                        var validTOA = document.getElementById("datasetForm:validTermsofAccess").value;
+                        if (validTOA === 'false'){                            
+                            PF('blockDatasetForm').show();
+                            PF('accessPopup').show();
+                        } else {
+                            editMedatdataCommand();
+                        }                            
+                    }
+                    
+                    function testCheckBoxes() {
+                        var count = PF('versionsTable').getSelectedRowsCount();
+                        if (count !== 2) {
+                            PF('compareTwo').show();
+                        } else {
+                            $('button[id$="compareVersions"]').trigger('click');
+                        }
+                    }
+                    function testFilesSelected() {
+                        var count = PF('filesTable').getSelectedRowsCount();
+                        if (count == 0) {
+                            PF('selectFiles').show();
+                        } else {
+                            return true;
+                        }
+                    }
+                    function testTermsOfAccess() {
+                        var valid = document.getElementById("datasetForm:validTermsofAccess").value;
+                        if (valid === false) {
+                            PF('accessPopup').show();
+                            return false;
+                        } else {
+                            return true;
+                        }
+                    }
+                    function updateTemplate() {
+                        $('button[id$="updateTemplate"]').trigger('click');
+                    }
+                    function updateOwnerDataverse() {
+                        $('button[id$="updateOwnerDataverse"]').trigger('click');
+                    }
+                    
+                    function showPopup() {
+                        var outcome = document.getElementById("datasetForm:validateFilesOutcome").value;
+                        if (outcome ==='Mixed'){
+                            PF('downloadMixed').show();
+                        }
+                        if (outcome ==='FailEmpty'){
+                            PF('selectFilesForDownload').show();
+                        }
+                        if (outcome ==='FailSize'){
+                            PF('downloadTooLarge').show();
+                        }
+                        if (outcome ==='FailRestricted'){
+                            PF('downloadInvalid').show();
+                        }
+                        if (outcome ==='GuestbookRequired'){
+                            PF('downloadPopup').show();
+                        }
+                    }
+                    
+                    function testTOADatasetPage() {
+                        var termsofAccessHidden, fileAccessRequestHidden;
+                        try{
+                            termsofAccessHidden = document.getElementById("datasetForm:tabView:termsofAccessHiddenLT").value;
+                            fileAccessRequestHidden  = document.getElementById("datasetForm:tabView:fileAccessRequestHiddenLT").value;
+
+                            if ('false' === 'true' && fileAccessRequestHidden === 'false' && termsofAccessHidden === '') {
+                                //Not compliant show error keep page open...
+                            } else {
+                                PF('blockDatasetForm').show();
+                                datasetSaveCommand();
+                            }
+                        }
+                        catch (error){
+                            //terms not present so save...
+                            PF('blockDatasetForm').show();
+                            datasetSaveCommand();                        
+                        }                         
+
+                    }
+                                        
+                    //]]>
+                </script>
+        </div>
+    <footer>
+        <div id="dvfooter">
+            <div class="container">
+                <div class="row"><div class="col-sm-8 small">
+                        <p>Copyright &#169; 2026, <a href= "https://recherche.data.gouv.fr" title="Recherche Data Gouv" target="_blank" rel="noopener">Recherche Data Gouv</a> | <script>    "use strict";    (() => {        if (document.getElementsByTagName("html")[0].getAttribute("lang") === "en") {            document.write('<button type="button" id="tracking-manager">Manage tracking</button>');        } else {            document.write('<button type="button" id="tracking-manager">Gestion du suivi d&apos;audience</button>');        }    })();</script> |  <a href="https://recherche.data.gouv.fr/fr/page/conditions-generales-dutilisation" rel="noopener" target="_blank">Privacy Policy</a>
+                        </p></div>
+                    <div class="col-sm-4 text-right">
+                        <div class="poweredbylogo">
+                            <span>Powered by</span>
+                            <a href="http://dataverse.org/" title="The Dataverse Project" target="_blank" rel="noopener"><img src="/resources/images/dataverse_project_logo.svg" width="118" height="40" onerror="this.src='/resources/images/dataverseproject_logo.png'" alt="The Dataverse Project logo" /></a><span class="version">v. 6.0 build 289a22c</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer><div id="ajaxStatusPanel"><div id="ajaxStatusPanel_start" style="display:none"><img src="/resources/images/ajax-loading.gif;jsessionid=dbbe171dffd032de4f63d7fa63a5" alt="Loading..." /></div></div><script id="ajaxStatusPanel_s" type="text/javascript">$(function(){PrimeFaces.cw("AjaxStatus","widget_ajaxStatusPanel",{id:"ajaxStatusPanel",delay:0});});</script><div id="contactDialog" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="contactDialog_title" class="ui-dialog-title">Contact Recherche Data Gouv Support</span><a href="#" class="ui-dialog-titlebar-icon ui-dialog-titlebar-close ui-corner-all" aria-label="Close"><span class="ui-icon ui-icon-closethick"></span></a></div><div class="ui-dialog-content ui-widget-content" id="contactDialog_content"><div id="j_idt2655">
+<form id="emailForm" name="emailForm" method="post" action="/dataset.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?persistentId=doi:10.15454/MU0HXX" class="form-horizontal" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="emailForm" value="emailForm" />
+<span id="emailForm:j_idt2656"></span><script type="text/javascript">$(function(){PrimeFaces.focus(null, 'contactDialog');});</script>
+                
+                <div class="form-group">
+                    <label for="messageTo" class="col-sm-3 control-label">To</label>
+                    <div class="col-sm-9">
+                        <p id="messageTo" class="form-control-static">Recherche Data Gouv Support</p>
+                    </div>
+                </div>
+                
+                    <div class="form-group"><label for="emailForm:userEmail" class="col-sm-3 control-label">From <span class="glyphicon glyphicon-asterisk text-danger" title="Required field"></span></label>
+                        <div class="col-sm-9"><input id="emailForm:userEmail" name="emailForm:userEmail" type="text" value="" class="ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all form-control" size="30" /><script id="emailForm:userEmail_s" type="text/javascript">$(function(){PrimeFaces.cw("InputText","widget_emailForm_userEmail",{id:"emailForm:userEmail"});});</script>
+                        </div>
+                    </div>
+                
+                <div class="form-group"><label for="emailForm:messageSubject" class="col-sm-3 control-label">Subject <span class="glyphicon glyphicon-asterisk text-danger" title="Required field"></span></label>
+                    <div class="col-sm-9"><input id="emailForm:messageSubject" name="emailForm:messageSubject" type="text" value="" class="ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all form-control" /><script id="emailForm:messageSubject_s" type="text/javascript">$(function(){PrimeFaces.cw("InputText","widget_emailForm_messageSubject",{id:"emailForm:messageSubject"});});</script>
+                    </div>
+                </div>   
+                
+                <div class="form-group"><label for="emailForm:userMessage" class="col-sm-3 control-label">Message <span class="glyphicon glyphicon-asterisk text-danger" title="Required field"></span></label>
+                    <div class="col-sm-9"><textarea id="emailForm:userMessage" name="emailForm:userMessage" class="ui-inputfield ui-inputtextarea ui-widget ui-state-default ui-corner-all form-control" cols="20" rows="10" title="Message" maxlength="2147483647"></textarea><script id="emailForm:userMessage_s" type="text/javascript">$(function(){PrimeFaces.cw("InputTextarea","widget_emailForm_userMessage",{id:"emailForm:userMessage",autoResize:false});});</script>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="col-sm-offset-3 col-sm-9">
+                        <p><span class="highlightBold">Please fill this out to prove you are not a robot.</span> <span class="glyphicon glyphicon-asterisk text-danger" title="Required field"></span>
+                        </p>
+                        <label for="emailForm:messageSum"> +  = 
+                        </label><input id="emailForm:messageSum" name="emailForm:messageSum" type="text" class="ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all " size="4" title="Human Access Validation Answer" /><script id="emailForm:messageSum_s" type="text/javascript">$(function(){PrimeFaces.cw("InputText","widget_emailForm_messageSum",{id:"emailForm:messageSum"});});</script>
+                    </div>
+                </div>
+                
+                <div class="button-block"><button id="emailForm:j_idt2686" name="emailForm:j_idt2686" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only btn btn-default" onclick="PrimeFaces.ab({s:&quot;emailForm:j_idt2686&quot;,f:&quot;emailForm&quot;,u:&quot;emailForm&quot;,onco:function(xhr,status,args,data){if (args &amp;&amp; !args.validationFailed) PF('contactForm').hide();;},pa:[{name:&quot;DO_VALIDATION&quot;,value:&quot;true&quot;}],fp:&quot;j_idt2655&quot;});return false;" type="submit"><span class="ui-button-text ui-c">Send Message</span></button><script id="emailForm:j_idt2686_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_emailForm_j_idt2686",{id:"emailForm:j_idt2686"});});</script>
+                    <button class="btn btn-link" onclick="PF('contactForm').hide()" type="button">
+                        Cancel
+                    </button>
+                </div><input type="hidden" name="jakarta.faces.ViewState" id="j_id1:jakarta.faces.ViewState:3" value="8689594048275503268:7251290951464798042" autocomplete="off" />
+</form></div></div></div><script id="contactDialog_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","contactForm",{id:"contactDialog",modal:true});});</script>
+        <script src="/jakarta.faces.resource/js/dv_rebind_bootstrap_ui.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0"></script>
+        <script src="/jakarta.faces.resource/bs/js/bootstrap.min.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0"></script>
+        <script defer="defer" src="/jakarta.faces.resource/js/ie-compat.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0"></script>
+        <script defer="defer" src="/jakarta.faces.resource/js/owl.carousel.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0"></script>
+        <script defer="defer" src="/jakarta.faces.resource/js/jquery.matchHeight.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0"></script>
+        <script src="/jakarta.faces.resource/js/jquery.sharrre.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0"></script>
+        <script src="/jakarta.faces.resource/js/clipboard.min.js.xhtml;jsessionid=dbbe171dffd032de4f63d7fa63a5?version=6.0"></script>
+            <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+            <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> 
+        
+        <script>
+            //<![CDATA[
+            $(document).ready(function () {
+                // Navbar Search Toggle
+                $(document).on('click', '#navbar-search-toggle', function (e) {
+                    $(this).parent("li").hide();
+                    $("form.navbar-form[role='search']").show();
+                });
+                $('body').click(function (e) {
+                    if (!$(e.target).closest("form.navbar-form[role='search']").length) {
+                        $("form.navbar-form[role='search']").hide();
+                        $("#navbar-search-toggle").parent("li").show();
+                    }
+                    ;
+                });
+            });
+            function clickSupportLink() {
+                $("[id$='headerSupportLink']").click();
+            }
+            //]]>
+        </script><input type="hidden" id="j_idt2690" /><script type="text/javascript">bind_bsui_components();</script></body>
+</html>

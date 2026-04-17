@@ -1,0 +1,10 @@
+{
+  "editor.fontSize": 17,
+  "editor.lineHeight": 28,
+  "editor.wordWrap": "on",
+  "editor.wrappingColumn": 72,
+  "editor.fontFamily": "Baskerville, Georgia, Cambria, 'Times New Roman', serif",
+  "markdown.preview.fontSize": 17,
+  "markdown.preview.lineHeight": 1.7,
+  "markdown.preview.fontFamily": "Baskerville, Georgia, Cambria, 'Times New Roman', serif"
+}
